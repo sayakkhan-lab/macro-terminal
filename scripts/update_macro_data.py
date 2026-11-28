@@ -66,14 +66,18 @@ def yoy_record(points, label, unit, source, frequency, lag):
         "calculation": "Calculated year-over-year from reported index values."
     }
 
-def world_bank(country, indicator, label, unit):
-    url = f"https://api.worldbank.org/v2/country/{country}/indicator/{indicator}?format=json&per_page=70"
+def world_bank_batch(indicator):
+    countries = ["IND", "CHN", "USA", "DEU", "SAU"]
+    joined = ";".join(countries)
+    url = f"https://api.worldbank.org/v2/country/{joined}/indicator/{indicator}?format=json&per_page=500"
     payload = json.loads(get(url))
     rows = payload[1] if isinstance(payload, list) and len(payload) > 1 and payload[1] else []
-    valid = [{"date": str(x["date"]), "value": float(x["value"])} for x in rows if x.get("value") is not None]
-    if not valid: raise ValueError("World Bank returned no observations")
-    valid.sort(key=lambda x: x["date"])
-    return latest_record(valid, label, unit, "World Bank Open Data", "annual", "Annual observation; latest year may lag the current date.")
+    grouped = {code: [] for code in countries}
+    for item in rows:
+        code = item.get("countryiso3code")
+        if code in grouped and item.get("value") is not None:
+            grouped[code].append({"date": str(item["date"]), "value": float(item["value"])})
+    return grouped
 
 def main():
     indicators, errors = {}, []
@@ -106,16 +110,23 @@ def main():
                 indicators[key] = yoy_record(pts, label, "%", source_name, freq, lag)
         except Exception as e:
             errors.append({"indicator": key, "error": str(e)[:200]})
-    for country, country_name in [("IND","India"),("CHN","China"),("USA","United States"),("DEU","Germany"),("SAU","Saudi Arabia")]:
-        for suffix, wb_id, label, unit in [
-            ("gdp_growth", "NY.GDP.MKTP.KD.ZG", f"{country_name} GDP growth", "%"),
-            ("inflation", "FP.CPI.TOTL.ZG", f"{country_name} CPI inflation", "%"),
-        ]:
-            key = f"{country.lower()}_{suffix}"
-            try: indicators[key] = world_bank(country, wb_id, label, unit)
-            except Exception as e:
-                errors.append({"indicator": key, "error": str(e)[:200]})
-                indicators[key] = {"label": label, "value": None, "unit": unit, "observation_date": None, "source": "World Bank Open Data", "frequency": "annual", "status": "unavailable"}
+    countries = [("IND","India"),("CHN","China"),("USA","United States"),("DEU","Germany"),("SAU","Saudi Arabia")]
+    for suffix, wb_id, label_suffix in [
+        ("gdp_growth", "NY.GDP.MKTP.KD.ZG", "GDP growth"),
+        ("inflation", "FP.CPI.TOTL.ZG", "CPI inflation"),
+    ]:
+        try:
+            grouped = world_bank_batch(wb_id)
+            for country, country_name in countries:
+                key = f"{country.lower()}_{suffix}"
+                points = sorted(grouped.get(country, []), key=lambda x: x["date"])
+                if not points: raise ValueError(f"No World Bank observations for {country}")
+                indicators[key] = latest_record(points, f"{country_name} {label_suffix}", "%", "World Bank Open Data", "annual", "Annual observation; latest year may lag the current date.")
+        except Exception as e:
+            errors.append({"indicator": f"world_bank_{suffix}", "error": str(e)[:200]})
+            for country, country_name in countries:
+                key = f"{country.lower()}_{suffix}"
+                indicators[key] = {"label": f"{country_name} {label_suffix}", "value": None, "unit": "%", "observation_date": None, "source": "World Bank Open Data", "frequency": "annual", "status": "unavailable"}
     result = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "status": "partial" if errors else "available",
