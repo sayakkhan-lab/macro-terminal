@@ -29,7 +29,8 @@ const policySectors: PolicySector[] = [
   { name: 'Drones & components', investment: 595, marketKey: 'infrastructure', category: 'Emerging technology', opportunity: 'Industrial, agricultural, defence-support and mapping applications.', watch: 'Repeat orders, certification, component localisation and unit economics.', risk: 'Small current scale, regulation, procurement dependence and uncertain demand.' },
 ];
 
-const sourcePli = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287008&lang=1&reg=3';
+const sourcePli = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335931&lang=1&reg=3';
+const sourceBreakdown = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287008&lang=1&reg=3';
 const sourceNiti = 'https://www.niti.gov.in/node/2454';
 
 function moneyCr(value: number) {
@@ -52,8 +53,8 @@ export function PolicyRadar({ sectors }: { sectors: LiveSector[] }) {
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">PLI approved outlay</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">₹1.91L cr</div><div className="mt-1 text-[10px] text-terminal-dim">14 strategic sectors · NITI Aayog</div></div>
         <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">Actual investment</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">₹2.40L cr</div><div className="mt-1 text-[10px] text-terminal-dim">Reported through 31 Mar 2026</div></div>
-        <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">Production / sales</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">₹—</div><div className="mt-1 text-[10px] text-terminal-dim">Not shown in this sector-level table</div></div>
-        <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">Jobs generated</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">14.15 lakh</div><div className="mt-1 text-[10px] text-terminal-dim">Direct + indirect, aggregate programme figure</div></div>
+        <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">Production / sales</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">₹23.79L cr</div><div className="mt-1 text-[10px] text-terminal-dim">Production / sales, 30 Jun 2026</div></div>
+        <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">Jobs generated</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">14.57 lakh</div><div className="mt-1 text-[10px] text-terminal-dim">Direct + indirect jobs, 30 Jun 2026</div></div>
       </div>
 
       <div className="rounded-md border border-info/30 bg-info/5 p-3 text-[11px] leading-relaxed text-terminal-text">
@@ -99,8 +100,8 @@ export function PolicyRadar({ sectors }: { sectors: LiveSector[] }) {
         <h3 className="font-mono text-sm font-semibold text-terminal-hi">Primary sources & methodology</h3>
         <div className="mt-3 space-y-2 text-[11px]">
           <a className="flex items-start gap-2 text-info hover:underline" href={sourcePli} target="_blank" rel="noreferrer"><ExternalLink size={13}/> PIB / Ministry of Commerce, 21 Jul 2026 — sector-wise realised PLI investment through 31 Mar 2026; programme jobs and exports.</a>
-          <a className="flex items-start gap-2 text-info hover:underline" href={sourceNiti} target="_blank" rel="noreferrer"><ExternalLink size={13}/> NITI Aayog — approved PLI financial outlay by sector (₹1,91,049 crore).</a>
-          <p className="flex items-start gap-2 leading-relaxed text-terminal-dim"><Info size={13} className="mt-0.5 shrink-0"/> Government scheme amounts are historical reported figures, not real-time feeds. Sector investment values are actual investment reported by scheme administrators; PLI outlay is a separate approved incentive ceiling. Market moves are sourced separately from the market feed and may be delayed/unofficial.</p>
+          <a className="flex items-start gap-2 text-info hover:underline" href={sourceBreakdown} target="_blank" rel="noreferrer"><ExternalLink size={13}/> PIB / Ministry of Commerce, 21 Jul 2026 — sector-wise realised investment by 31 Mar 2026.</a>\n          <a className="flex items-start gap-2 text-info hover:underline" href={sourceNiti} target="_blank" rel="noreferrer"><ExternalLink size={13}/> NITI Aayog — approved PLI financial outlay by sector (₹1,91,049 crore).</a>
+          <p className="flex items-start gap-2 leading-relaxed text-terminal-dim"><Info size={13} className="mt-0.5 shrink-0"/> Aggregate programme metrics are from the PIB backgrounder dated 13 Nov 2026 (data through 30 Jun 2026). Sector-wise investment bars use the common 31 Mar 2026 cut-off in the PIB sector table. PLI outlay is an approved incentive ceiling, not actual government spending. Market moves are separate and may be delayed/unofficial.</p>
         </div>
       </section>
     </div>
