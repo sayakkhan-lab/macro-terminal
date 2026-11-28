@@ -4,6 +4,7 @@ convenient but not a formal API contract. Every observation retains its source d
 World Bank values are annual and must not be mistaken for monthly releases.
 """
 import csv, io, json, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -23,7 +24,7 @@ FRED = {
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "MacroTerminal/1.0 research dashboard"})
-    with urllib.request.urlopen(req, timeout=45) as r:
+    with urllib.request.urlopen(req, timeout=20) as r:
         return r.read().decode("utf-8")
 
 def fred_series(series_id):
@@ -82,14 +83,23 @@ def world_bank_batch(indicator):
 def main():
     indicators, errors = {}, []
     raw = {}
-    for key, (sid, label, unit, freq) in FRED.items():
+    def fetch_fred_item(item):
+        key, (sid, label, unit, freq) = item
         try:
-            pts = fred_series(sid); raw[key] = pts
-            source_name = "OECD via FRED" if key.startswith("india_") else "FRED / underlying US statistical agency"
-            indicators[key] = latest_record(pts, label, unit, source_name, freq)
+            return key, fred_series(sid), None
         except Exception as e:
-            errors.append({"indicator": key, "error": str(e)[:200]})
+            return key, None, str(e)[:200]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        fetched = list(pool.map(fetch_fred_item, FRED.items()))
+    for key, points, error in fetched:
+        sid, label, unit, freq = FRED[key]
+        if error:
+            errors.append({"indicator": key, "error": error})
             indicators[key] = {"label": label, "value": None, "unit": unit, "observation_date": None, "source": "FRED", "status": "unavailable", "frequency": freq}
+        else:
+            raw[key] = points
+            source_name = "OECD via FRED" if key.startswith("india_") else "FRED / underlying US statistical agency"
+            indicators[key] = latest_record(points, label, unit, source_name, freq)
     for key, source_key, label, lag in [
         ("us_cpi_yoy", "us_cpi_index", "US CPI inflation (YoY)", 12),
         ("us_core_cpi_yoy", "us_core_cpi_index", "US core CPI inflation (YoY)", 12),
