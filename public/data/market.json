@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-11-28T07:23:52.217901+00:00",
+  "generated_at_utc": "2026-11-28T07:31:02.566694+00:00",
   "source": "Yahoo Finance via yfinance 15-minute bars when available (unofficial; delayed and not exchange-grade realtime)",
-  "data_status": "available",
+  "data_status": "partial",
   "quotes": {
     "nifty": {
       "symbol": "^NSEI",
@@ -112,6 +112,157 @@
       "status": "delayed"
     }
   },
-  "errors": [],
+  "sector_indices": {
+    "banking": {
+      "label": "Banks / Financials",
+      "symbol": "^NSEBANK",
+      "value": 63040.8984375,
+      "change_1d_percent": -0.7781537785619519,
+      "change_5d_percent": -0.03504679843965297,
+      "change_1m_percent": 16.16716528267792,
+      "relative_strength_5d_percent": -0.39915020184654315,
+      "score_0_100": 72.9,
+      "observation_date": "2026-11-27",
+      "source": "Yahoo Finance via yfinance (unofficial daily index history)",
+      "status": "delayed"
+    },
+    "it": {
+      "label": "IT / Technology",
+      "symbol": "^CNXIT",
+      "value": 32758.099609375,
+      "change_1d_percent": -1.8835192315859728,
+      "change_5d_percent": 5.946581964047448,
+      "change_1m_percent": 3.8179695495130783,
+      "relative_strength_5d_percent": 5.582478560640558,
+      "score_0_100": 90.3,
+      "observation_date": "2026-11-27",
+      "source": "Yahoo Finance via yfinance (unofficial daily index history)",
+      "status": "delayed"
+    },
+    "auto": {
+      "label": "Auto / Ancillaries",
+      "symbol": "^CNXAUTO",
+      "value": 28199.900390625,
+      "change_1d_percent": -1.479726726461572,
+      "change_5d_percent": -1.4034340385250754,
+      "change_1m_percent": 9.695868376649042,
+      "relative_strength_5d_percent": -1.7675374419319656,
+      "score_0_100": 55.0,
+      "observation_date": "2026-11-27",
+      "source": "Yahoo Finance via yfinance (unofficial daily index history)",
+      "status": "delayed"
+    },
+    "pharma": {
+      "label": "Pharma / Healthcare",
+      "symbol": "^CNXPHARMA",
+      "value": 28973.55078125,
+      "change_1d_percent": -0.4032155461255349,
+      "change_5d_percent": 2.1209439775767613,
+      "change_1m_percent": 9.163818749502827,
+      "relative_strength_5d_percent": 1.7568405741698712,
+      "score_0_100": 75.4,
+      "observation_date": "2026-11-27",
+      "source": "Yahoo Finance via yfinance (unofficial daily index history)",
+      "status": "delayed"
+    },
+    "fmcg": {
+      "label": "FMCG / Consumer",
+      "symbol": "^CNXFMCG",
+      "value": 49212.44921875,
+      "change_1d_percent": -0.928263744483615,
+      "change_5d_percent": 1.3347250678225286,
+      "change_1m_percent": 14.772250857212521,
+      "relative_strength_5d_percent": 0.9706216644156385,
+      "score_0_100": 79.1,
+      "observation_date": "2026-11-27",
+      "source": "Yahoo Finance via yfinance (unofficial daily index history)",
+      "status": "delayed"
+    },
+    "metals": {
+      "label": "Metals / Mining",
+      "symbol": "^CNXMETAL",
+      "value": 11878.0,
+      "change_1d_percent": 1.4043624877278393,
+      "change_5d_percent": -3.4289314823471972,
+      "change_1m_percent": 0.9231639320022689,
+      "relative_strength_5d_percent": -3.7930348857540874,
+      "score_0_100": 29.7,
+      "observation_date": "2026-11-27",
+      "source": "Yahoo Finance via yfinance (unofficial daily index history)",
+      "status": "delayed"
+    },
+    "energy": {
+      "label": "Energy / Oil & Gas",
+      "symbol": "^CNXENERGY",
+      "value": 36935.0,
+      "change_1d_percent": 0.14831554404732827,
+      "change_5d_percent": -1.257444571037103,
+      "change_1m_percent": 5.690728844802395,
+      "relative_strength_5d_percent": -1.6215479744439931,
+      "score_0_100": 49.9,
+      "observation_date": "2026-11-27",
+      "source": "Yahoo Finance via yfinance (unofficial daily index history)",
+      "status": "delayed"
+    },
+    "realty": {
+      "label": "Realty",
+      "symbol": "^CNXREALTY",
+      "value": 958.9500122070312,
+      "change_1d_percent": -1.4287879660514369,
+      "change_5d_percent": 3.883656978577865,
+      "change_1m_percent": 20.191770577267064,
+      "relative_strength_5d_percent": 3.519553575170975,
+      "score_0_100": 100,
+      "observation_date": "2026-11-27",
+      "source": "Yahoo Finance via yfinance (unofficial daily index history)",
+      "status": "delayed"
+    },
+    "psu_banks": {
+      "label": "PSU Banks",
+      "symbol": "^CNXPSUBANK",
+      "value": 9491.7998046875,
+      "change_1d_percent": -0.39980046354924914,
+      "change_5d_percent": -2.7584123161701224,
+      "change_1m_percent": 16.69862902926127,
+      "relative_strength_5d_percent": -3.1225157195770126,
+      "score_0_100": 57.4,
+      "observation_date": "2026-11-27",
+      "source": "Yahoo Finance via yfinance (unofficial daily index history)",
+      "status": "delayed"
+    },
+    "infrastructure": {
+      "label": "Infrastructure",
+      "symbol": "^CNXINFRA",
+      "value": 9532.900390625,
+      "change_1d_percent": -0.7397977211728746,
+      "change_5d_percent": -1.0103611837151694,
+      "change_1m_percent": 9.699030556566646,
+      "relative_strength_5d_percent": -1.3744645871220595,
+      "score_0_100": 57.4,
+      "observation_date": "2026-11-27",
+      "source": "Yahoo Finance via yfinance (unofficial daily index history)",
+      "status": "delayed"
+    },
+    "financial_services": {
+      "label": "Financial Services",
+      "symbol": "^CNXFIN",
+      "value": null,
+      "change_1d_percent": null,
+      "change_5d_percent": null,
+      "change_1m_percent": null,
+      "relative_strength_5d_percent": null,
+      "score_0_100": null,
+      "observation_date": null,
+      "source": "Yahoo Finance via yfinance (unofficial daily index history)",
+      "status": "unavailable"
+    }
+  },
+  "sector_score_method": "0-100 screening score = 50 + 3\u00d75-day return + 1.5\u00d71-month return + 3\u00d75-day relative strength versus NIFTY 50; clipped to 0-100. Momentum-only proxy, not breadth, flows, or a forecast.",
+  "errors": [
+    {
+      "symbol": "^CNXFIN",
+      "error": "Insufficient daily history"
+    }
+  ],
   "disclaimer": "Quotes use the latest available 15-minute bar when supplied, with daily-close fallback. Data may be delayed or unavailable and is not exchange-grade realtime. Macro releases, flows and policy feeds are collected separately. Missing values are not estimated."
 }
