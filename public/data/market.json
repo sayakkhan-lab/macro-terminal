@@ -1,8 +1,99 @@
 {
-  "generated_at_utc": null,
-  "source": "Waiting for first scheduled data collection",
-  "data_status": "not_yet_fetched",
-  "quotes": {},
+  "generated_at_utc": "2026-11-28T06:25:27.878882+00:00",
+  "source": "Yahoo Finance via yfinance (unofficial; may be delayed or unavailable)",
+  "data_status": "available",
+  "quotes": {
+    "nifty": {
+      "symbol": "^NSEI",
+      "label": "NIFTY 50",
+      "unit": "index",
+      "value": 25607.19921875,
+      "previous_close": 25884.5,
+      "change_percent": -1.071300512855189,
+      "session_date": "2026-11-27",
+      "status": "available"
+    },
+    "sensex": {
+      "symbol": "^BSESN",
+      "label": "SENSEX",
+      "unit": "index",
+      "value": 83339.2578125,
+      "previous_close": 84328.59375,
+      "change_percent": -1.1731915516496993,
+      "session_date": "2026-11-27",
+      "status": "available"
+    },
+    "banknifty": {
+      "symbol": "^NSEBANK",
+      "label": "BANK NIFTY",
+      "unit": "index",
+      "value": 63040.8984375,
+      "previous_close": 63535.30078125,
+      "change_percent": -0.7781537785619519,
+      "session_date": "2026-11-27",
+      "status": "available"
+    },
+    "usd_inr": {
+      "symbol": "INR=X",
+      "label": "USD/INR",
+      "unit": "currency",
+      "value": 92.98999786376953,
+      "previous_close": 92.44989776611328,
+      "change_percent": 0.5842084314929608,
+      "session_date": "2026-11-28",
+      "status": "available"
+    },
+    "brent": {
+      "symbol": "BZ=F",
+      "label": "Brent crude",
+      "unit": "USD/bbl",
+      "value": 95.44000244140625,
+      "previous_close": 94.61000061035156,
+      "change_percent": 0.8772876288977383,
+      "session_date": "2026-11-27",
+      "status": "delayed"
+    },
+    "gold": {
+      "symbol": "GC=F",
+      "label": "Gold futures",
+      "unit": "USD/oz",
+      "value": 3639.60009765625,
+      "previous_close": 3535.800048828125,
+      "change_percent": 2.9356877480254395,
+      "session_date": "2026-11-27",
+      "status": "delayed"
+    },
+    "dxy": {
+      "symbol": "DX-Y.NYB",
+      "label": "US Dollar Index",
+      "unit": "index",
+      "value": 104.01000213623047,
+      "previous_close": 103.66999816894531,
+      "change_percent": 0.327967563702547,
+      "session_date": "2026-11-27",
+      "status": "delayed"
+    },
+    "us_10y": {
+      "symbol": "^TNX",
+      "label": "US 10Y yield",
+      "unit": "%",
+      "value": 4.935999870300293,
+      "previous_close": 4.8480000495910645,
+      "change_percent": 1.8151778013420383,
+      "session_date": "2026-11-27",
+      "status": "delayed"
+    },
+    "india_vix": {
+      "symbol": "^INDIAVIX",
+      "label": "India VIX",
+      "unit": "index",
+      "value": 16.549999237060547,
+      "previous_close": 16.84000015258789,
+      "change_percent": -1.7220956823018607,
+      "session_date": "2026-11-27",
+      "status": "available"
+    }
+  },
   "errors": [],
-  "disclaimer": "No market data has been fetched yet. Run the GitHub Action once to populate this file."
+  "disclaimer": "Market quotes only. This feed does not provide verified CPI/GDP releases, FPI/DII flows, central-bank decisions, or investment recommendations. Missing values are not estimated."
 }
