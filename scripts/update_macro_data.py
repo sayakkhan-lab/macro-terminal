@@ -141,7 +141,7 @@ def main():
             indicators[key] = ({**old, "status": "stale", "last_fetch_error": error} if old and old.get("value") is not None else {"label": label, "value": None, "unit": unit, "observation_date": None, "source": "FRED", "status": "unavailable", "frequency": freq})
         else:
             raw[key] = points
-            source_name = "OECD via FRED" if key == "india_10y" else "IMF via FRED" if key == "india_real_gdp" else "FRED / underlying US statistical agency"
+            source_name = "OECD via FRED" if key == "india_10y" else "IMF via FRED" if key.startswith("india_real_gdp") else "FRED / underlying US statistical agency"
             indicators[key] = latest_record(points, label, unit, source_name, freq)
     for key, source_key, label, lag in [
         ("us_cpi_yoy", "us_cpi_index", "US CPI inflation (YoY)", 12),
@@ -166,6 +166,9 @@ def main():
             old = previous_indicators.get(key)
             if old and old.get("value") is not None:
                 indicators[key] = {**old, "status": "stale", "last_fetch_error": str(e)[:200]}
+            else:
+                source_name = "IMF via FRED" if key.startswith("india_real_gdp") else "FRED / underlying US statistical agency"
+                indicators[key] = {"label": label, "value": None, "unit": "%" if key != "us_payroll_change" else "thousands", "observation_date": None, "source": source_name, "frequency": "quarterly" if lag == 4 else "monthly", "status": "unavailable"}
     countries = [("IND","India"),("CHN","China"),("USA","United States"),("DEU","Germany"),("SAU","Saudi Arabia")]
     for suffix, wb_id, label_suffix in [
         ("gdp_growth", "NY.GDP.MKTP.KD.ZG", "GDP growth"),
