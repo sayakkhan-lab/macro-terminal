@@ -101,7 +101,7 @@ export interface MacroBriefing {
   india_flows_and_currency: {
     fpi_view: string;
     inr_drivers: string;
-    rbi_intervention_risk: RbiInterventionRisk;
+    rbi_intervention_risk: RbiInterventionRisk | null;
   };
   sector_analysis: SectorAnalysis[];
   interaction_effects: string;
