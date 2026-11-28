@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-28T07:08:47.896519+00:00",
-  "source": "Yahoo Finance via yfinance (unofficial; may be delayed or unavailable)",
+  "generated_at_utc": "2026-11-28T07:17:57.715549+00:00",
+  "source": "Yahoo Finance via yfinance 15-minute bars when available (unofficial; delayed and not exchange-grade realtime)",
   "data_status": "available",
   "quotes": {
     "nifty": {
@@ -11,7 +11,9 @@
       "previous_close": 25884.5,
       "change_percent": -1.071300512855189,
       "session_date": "2026-11-27",
-      "status": "available"
+      "quote_time": "2026-11-27T15:15:00+05:30",
+      "quote_interval": "15m",
+      "status": "delayed"
     },
     "sensex": {
       "symbol": "^BSESN",
@@ -21,7 +23,9 @@
       "previous_close": 84328.59375,
       "change_percent": -1.1731915516496993,
       "session_date": "2026-11-27",
-      "status": "available"
+      "quote_time": "2026-11-27T15:15:00+05:30",
+      "quote_interval": "15m",
+      "status": "delayed"
     },
     "banknifty": {
       "symbol": "^NSEBANK",
@@ -31,46 +35,56 @@
       "previous_close": 63535.30078125,
       "change_percent": -0.7781537785619519,
       "session_date": "2026-11-27",
-      "status": "available"
+      "quote_time": "2026-11-27T15:15:00+05:30",
+      "quote_interval": "15m",
+      "status": "delayed"
     },
     "usd_inr": {
       "symbol": "INR=X",
       "label": "USD/INR",
       "unit": "currency",
-      "value": 92.98999786376953,
+      "value": 92.9800033569336,
       "previous_close": 92.44989776611328,
-      "change_percent": 0.5842084314929608,
-      "session_date": "2026-11-28",
-      "status": "available"
+      "change_percent": 0.5733977036528559,
+      "session_date": "2026-11-27",
+      "quote_time": "2026-11-27T22:00:00+00:00",
+      "quote_interval": "15m",
+      "status": "delayed"
     },
     "brent": {
       "symbol": "BZ=F",
       "label": "Brent crude",
       "unit": "USD/bbl",
-      "value": 95.44000244140625,
+      "value": 90.0999984741211,
       "previous_close": 94.61000061035156,
-      "change_percent": 0.8772876288977383,
+      "change_percent": -4.766940182999024,
       "session_date": "2026-11-27",
+      "quote_time": "2026-11-27T12:45:00-05:00",
+      "quote_interval": "15m",
       "status": "delayed"
     },
     "gold": {
       "symbol": "GC=F",
       "label": "Gold futures",
       "unit": "USD/oz",
-      "value": 3639.60009765625,
+      "value": 3674.60009765625,
       "previous_close": 3535.800048828125,
-      "change_percent": 2.9356877480254395,
+      "change_percent": 3.9255627272851035,
       "session_date": "2026-11-27",
+      "quote_time": "2026-11-27T12:45:00-05:00",
+      "quote_interval": "15m",
       "status": "delayed"
     },
     "dxy": {
       "symbol": "DX-Y.NYB",
       "label": "US Dollar Index",
       "unit": "index",
-      "value": 104.01000213623047,
+      "value": 104.01399993896484,
       "previous_close": 103.66999816894531,
-      "change_percent": 0.327967563702547,
+      "change_percent": 0.33182384112608876,
       "session_date": "2026-11-27",
+      "quote_time": "2026-11-27T12:45:00-05:00",
+      "quote_interval": "15m",
       "status": "delayed"
     },
     "us_10y": {
@@ -81,19 +95,23 @@
       "previous_close": 4.8480000495910645,
       "change_percent": 1.8151778013420383,
       "session_date": "2026-11-27",
+      "quote_time": "2026-11-27T12:45:00-06:00",
+      "quote_interval": "15m",
       "status": "delayed"
     },
     "india_vix": {
       "symbol": "^INDIAVIX",
       "label": "India VIX",
       "unit": "index",
-      "value": 16.549999237060547,
+      "value": 16.514999389648438,
       "previous_close": 16.84000015258789,
-      "change_percent": -1.7220956823018607,
+      "change_percent": -1.9299332541247494,
       "session_date": "2026-11-27",
-      "status": "available"
+      "quote_time": "2026-11-27T15:15:00+05:30",
+      "quote_interval": "15m",
+      "status": "delayed"
     }
   },
   "errors": [],
-  "disclaimer": "Market quotes only. This feed does not provide verified CPI/GDP releases, FPI/DII flows, central-bank decisions, or investment recommendations. Missing values are not estimated."
+  "disclaimer": "Quotes use the latest available 15-minute bar when supplied, with daily-close fallback. Data may be delayed or unavailable and is not exchange-grade realtime. Macro releases, flows and policy feeds are collected separately. Missing values are not estimated."
 }

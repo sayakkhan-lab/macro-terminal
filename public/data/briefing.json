@@ -5,36 +5,43 @@
     "india": null,
     "us": null,
     "changed_since_last_week": null,
-    "evidence": "Anthropic API rejected the configured key (HTTP 401). Create a fresh API key in the Anthropic Console and replace the ANTHROPIC_API_KEY GitHub secret."
+    "evidence": "Regime classification withheld: no verified release consensus or complete growth/inflation panel."
   },
   "policy_outlook": {
     "rbi": {
       "next_meeting": null,
       "expected_action": "Insufficient data",
       "probability_shift": "Insufficient data",
-      "reasoning": "No verified official releases or policy pricing supplied."
+      "reasoning": "No verified policy-pricing data supplied."
     },
     "fed": {
       "next_meeting": null,
       "expected_action": "Insufficient data",
       "probability_shift": "Insufficient data",
-      "reasoning": "No verified official releases or policy pricing supplied."
+      "reasoning": "No verified policy-pricing data supplied."
     }
   },
   "india_flows_and_currency": {
-    "fpi_view": "Insufficient data \u2014 FPI/DII feed not connected.",
-    "inr_drivers": "Only USD/INR quote supplied; other drivers unverified.",
+    "fpi_view": "NSE provisional data for 2026-11-27: FII/FPI net \u20b91,634.33 crore; DII net \u20b9-556.42 crore.",
+    "inr_drivers": "USD/INR quote: 92.9800033569336 on 2026-11-27; India 10Y monthly yield: unavailable; US 10Y: unavailable; Brent quote: 90.0999984741211 on 2026-11-27. These are context observations, not causal attribution.",
     "rbi_intervention_risk": "Low"
   },
   "sector_analysis": [],
-  "interaction_effects": "Insufficient verified sector and macro data for robust interaction analysis.",
+  "interaction_effects": "Insufficient verified sector breadth and release-consensus data for robust interaction analysis.",
   "morning_brief": {
     "top_3": [
       {
         "headline": "Market-data-only briefing",
         "so_what": "Anthropic API rejected the configured key (HTTP 401). Create a fresh API key in the Anthropic Console and replace the ANTHROPIC_API_KEY GitHub secret.",
         "action_items": [
-          "Verify official releases and market quotes before portfolio decisions."
+          "Use the dated quote and macro observations as context; do not infer an investment signal from incomplete feeds."
+        ]
+      },
+      {
+        "headline": "India institutional flows \u00b7 provisional",
+        "so_what": "NSE provisional data for 2026-11-27: FII/FPI net \u20b91,634.33 crore; DII net \u20b9-556.42 crore. NSE states this dataset is provisional and may be revised.",
+        "action_items": [
+          "Compare with final NSDL/CDSL FPI records before treating the FPI figure as final."
         ]
       }
     ],
@@ -48,21 +55,23 @@
   },
   "data_quality": {
     "missing_fields": [
-      "CPI/GDP/PMI actuals and consensus",
-      "FPI/DII flows",
-      "India 10Y yield",
+      "India monthly CPI actual and consensus",
+      "PMI actuals and consensus",
+      "final confirmed FPI records",
       "sector breadth and relative strength",
       "official RBI/Fed policy pricing",
       "verified economic calendar"
     ],
     "stale_fields": [],
     "unverified_sources": [
-      "Yahoo Finance via yfinance is unofficial and may be delayed"
+      "Yahoo Finance via yfinance is unofficial and may be delayed",
+      "NSE FII/FPI and DII figures are provisional until confirmed"
     ],
     "limitations": [
       "Anthropic API rejected the configured key (HTTP 401). Create a fresh API key in the Anthropic Console and replace the ANTHROPIC_API_KEY GitHub secret.",
+      "Annual World Bank figures are annual observations, not current monthly releases.",
       "Research context only; not investment advice."
     ]
   },
-  "tomorrow_market_flip_factor": "Insufficient verified data to identify a reliable flip factor."
+  "tomorrow_market_flip_factor": "Insufficient verified release and sector data to identify a reliable flip factor."
 }
