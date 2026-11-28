@@ -20,6 +20,7 @@ export interface PulseTile {
   spark: number[];
   status: 'live' | 'delayed' | 'down';
   sessionDate?: string | null;
+  source?: string;
 }
 
 export interface RegimeFactor {
