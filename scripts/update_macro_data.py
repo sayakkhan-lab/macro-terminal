@@ -24,7 +24,7 @@ FRED = {
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "MacroTerminal/1.0 research dashboard"})
-    with urllib.request.urlopen(req, timeout=20) as r:
+    with urllib.request.urlopen(req, timeout=45) as r:
         return r.read().decode("utf-8")
 
 def fred_series(series_id):
@@ -125,7 +125,7 @@ def main():
             return key, fred_series(sid), None
         except Exception as e:
             return key, None, str(e)[:200]
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         fetched = list(pool.map(fetch_fred_item, FRED.items()))
     for key, points, error in fetched:
         sid, label, unit, freq = FRED[key]
