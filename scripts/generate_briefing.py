@@ -29,7 +29,7 @@ def main():
  market=json.loads(MARKET.read_text()); macro=json.loads(MACRO.read_text()) if MACRO.exists() else {}; key=os.environ.get("ANTHROPIC_API_KEY","").strip()
  if not key:
   OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(fallback("ANTHROPIC_API_KEY is missing; AI briefing was not generated.",macro,market),indent=2)); return
- prompt="""Return ONLY valid JSON matching the required schema. Be a conservative institutional macro analyst. Use ONLY supplied snapshot. Never claim current events, economic releases, consensus, flows, policy meetings, sector performance or forecasts not in it. Yahoo Finance/yfinance is unofficial and may be delayed; session_date is quote date, not generated_at. data_releases=[]; sector_analysis=[]; india/us regime and changed_since_last_week=null; policy dates null and actions/probability say Insufficient data; FPI/DII unavailable; key_events_next_7_days=[]; sectors accumulate/avoid=[]; sentiment only from supplied quotes with low confidence; quote values exactly match snapshot; missing values unavailable; USD/INR rising means rupee weakening. List missing official macro, flow and sector datasets; identify Yahoo as unofficial. flip factor must be a supplied quote or say insufficient data.
+ prompt="""Return ONLY valid JSON matching the required schema. Be a conservative institutional macro analyst. Use ONLY supplied snapshot. Never claim current events, economic releases, consensus, flows, policy meetings, sector performance or forecasts not in it. Yahoo Finance/yfinance is unofficial and may be delayed; session_date is quote date, not generated_at. data_releases=[]; sector_analysis=[]; india/us regime and changed_since_last_week=null; policy dates null and actions/probability say Insufficient data; use supplied NSE FII/FPI and DII flows only as provisional daily values; key_events_next_7_days=[]; sectors accumulate/avoid=[]; sentiment only from supplied quotes with low confidence; quote values exactly match snapshot; missing values unavailable; USD/INR rising means rupee weakening. List missing official macro, flow and sector datasets; identify Yahoo as unofficial. flip factor must be a supplied quote or say insufficient data.
 Shape: {"date":"YYYY-MM-DD","data_releases":[],"regime":{"india":null,"us":null,"changed_since_last_week":null,"evidence":"..."},"policy_outlook":{"rbi":{"next_meeting":null,"expected_action":"...","probability_shift":"...","reasoning":"..."},"fed":{"next_meeting":null,"expected_action":"...","probability_shift":"...","reasoning":"..."}},"india_flows_and_currency":{"fpi_view":"...","inr_drivers":"...","rbi_intervention_risk":"Low"},"sector_analysis":[],"interaction_effects":"...","morning_brief":{"top_3":[{"headline":"...","so_what":"...","action_items":["..."]}],"sectors_to_watch":{"accumulate":[],"avoid":[]},"key_events_next_7_days":[],"net_sentiment":"NEUTRAL","sentiment_score":0},"data_quality":{"missing_fields":[],"stale_fields":[],"unverified_sources":[],"limitations":[]},"tomorrow_market_flip_factor":"..."}
 Market and macro snapshot; preserve every observation date and frequency, and never treat annual data as monthly:\n""" + json.dumps({"market":market,"macro":macro},ensure_ascii=False)
  body=json.dumps({"model":"claude-sonnet-4-5-20250929","max_tokens":3500,"temperature":0,"messages":[{"role":"user","content":prompt}]}).encode()
@@ -42,7 +42,7 @@ Market and macro snapshot; preserve every observation date and frequency, and ne
   if not isinstance(data,dict) or any(k not in data for k in required): raise ValueError("AI response missing required fields")
   data["date"]=datetime.now(timezone.utc).date().isoformat()
   data["data_quality"].setdefault("unverified_sources",[]).append("Yahoo Finance via yfinance; unofficial/delayed snapshot only")
-  data["data_quality"].setdefault("limitations",[]).append("No verified official macro releases, FPI/DII flows, sector breadth or event calendar connected.")
+  data["data_quality"].setdefault("limitations",[]).append("No India monthly CPI/PMI consensus, sector breadth or official event calendar connected; NSE flows are provisional.")
   OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(data,indent=2,ensure_ascii=False),encoding="utf-8"); print("AI briefing generated.")
  except urllib.error.HTTPError as exc:
   reason="Anthropic API rejected the configured key (HTTP "+str(exc.code)+"). Create a fresh API key in the Anthropic Console and replace the ANTHROPIC_API_KEY GitHub secret."
@@ -50,6 +50,6 @@ Market and macro snapshot; preserve every observation date and frequency, and ne
   print(reason+" Publishing market data with a clearly marked unavailable AI briefing.")
  except Exception as exc:
   reason="AI briefing generation failed: "+str(exc)[:220]
-  OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(fallback(reason),indent=2),encoding="utf-8")
+  OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(fallback(reason,macro,market),indent=2),encoding="utf-8")
   print(reason+" Publishing market data with a clearly marked unavailable AI briefing.")
 if __name__=="__main__": main()
