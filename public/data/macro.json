@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-28T07:18:40.588573+00:00",
+  "generated_at_utc": "2026-11-28T07:15:04.194295+00:00",
   "fii_dii": {
     "date": "2026-11-27",
     "rows": [
@@ -21,322 +21,262 @@
     "source": "NSE India official website (provisional daily trading activity)",
     "status": "provisional"
   },
-  "status": "partial",
+  "status": "available",
   "indicators": {
     "us_cpi_index": {
       "label": "US CPI index",
-      "value": null,
+      "value": 337.476,
       "unit": "index",
-      "observation_date": null,
-      "source": "FRED",
-      "status": "unavailable",
-      "frequency": "monthly"
+      "observation_date": "2026-10-01",
+      "frequency": "monthly",
+      "source": "FRED / underlying US statistical agency",
+      "status": "available"
     },
     "us_core_cpi_index": {
       "label": "US Core CPI index",
-      "value": null,
+      "value": 339.9,
       "unit": "index",
-      "observation_date": null,
-      "source": "FRED",
-      "status": "unavailable",
-      "frequency": "monthly"
+      "observation_date": "2026-10-01",
+      "frequency": "monthly",
+      "source": "FRED / underlying US statistical agency",
+      "status": "available"
     },
     "us_unemployment": {
       "label": "US unemployment rate",
-      "value": null,
+      "value": 4.1,
       "unit": "%",
-      "observation_date": null,
-      "source": "FRED",
-      "status": "unavailable",
-      "frequency": "monthly"
+      "observation_date": "2026-10-01",
+      "frequency": "monthly",
+      "source": "FRED / underlying US statistical agency",
+      "status": "available"
     },
     "fed_funds": {
       "label": "Fed funds effective rate",
-      "value": null,
+      "value": 3.88,
       "unit": "%",
-      "observation_date": null,
-      "source": "FRED",
-      "status": "unavailable",
-      "frequency": "monthly"
+      "observation_date": "2026-10-01",
+      "frequency": "monthly",
+      "source": "FRED / underlying US statistical agency",
+      "status": "available"
     },
     "us_10y": {
       "label": "US 10Y Treasury yield",
-      "value": null,
+      "value": 4.85,
       "unit": "%",
-      "observation_date": null,
-      "source": "FRED",
-      "status": "unavailable",
-      "frequency": "daily"
+      "observation_date": "2026-11-25",
+      "frequency": "daily",
+      "source": "FRED / underlying US statistical agency",
+      "status": "available"
     },
     "us_real_gdp": {
       "label": "US real GDP",
-      "value": null,
+      "value": 24665.201,
       "unit": "USD bn, chained 2017",
-      "observation_date": null,
-      "source": "FRED",
-      "status": "unavailable",
-      "frequency": "quarterly"
+      "observation_date": "2026-07-01",
+      "frequency": "quarterly",
+      "source": "FRED / underlying US statistical agency",
+      "status": "available"
     },
     "us_industrial_production": {
       "label": "US industrial production index",
-      "value": null,
+      "value": 102.2421,
       "unit": "index",
-      "observation_date": null,
-      "source": "FRED",
-      "status": "unavailable",
-      "frequency": "monthly"
+      "observation_date": "2026-10-01",
+      "frequency": "monthly",
+      "source": "FRED / underlying US statistical agency",
+      "status": "available"
     },
     "us_pce_price_index": {
       "label": "US PCE price index",
-      "value": null,
+      "value": 132.703,
       "unit": "index",
-      "observation_date": null,
-      "source": "FRED",
-      "status": "unavailable",
-      "frequency": "monthly"
+      "observation_date": "2026-10-01",
+      "frequency": "monthly",
+      "source": "FRED / underlying US statistical agency",
+      "status": "available"
     },
     "us_payrolls": {
       "label": "US nonfarm payrolls",
-      "value": null,
+      "value": 159293,
       "unit": "thousands",
-      "observation_date": null,
-      "source": "FRED",
-      "status": "unavailable",
-      "frequency": "monthly"
+      "observation_date": "2026-10-01",
+      "frequency": "monthly",
+      "source": "FRED / US BLS",
+      "status": "available"
     },
     "india_10y": {
       "label": "India 10Y government bond yield (OECD monthly)",
-      "value": null,
+      "value": 7.38,
       "unit": "%",
-      "observation_date": null,
-      "source": "FRED",
-      "status": "unavailable",
-      "frequency": "monthly"
+      "observation_date": "2026-10-01",
+      "frequency": "monthly",
+      "source": "OECD via FRED",
+      "status": "available"
     },
     "india_real_gdp": {
       "label": "India real GDP",
-      "value": null,
+      "value": 81361530,
       "unit": "INR million, not seasonally adjusted",
-      "observation_date": null,
-      "source": "FRED",
-      "status": "unavailable",
-      "frequency": "quarterly"
+      "observation_date": "2026-04-01",
+      "frequency": "quarterly",
+      "source": "IMF via FRED",
+      "status": "available"
+    },
+    "us_cpi_yoy": {
+      "label": "US CPI inflation (YoY)",
+      "value": 4.0805563694,
+      "unit": "%",
+      "observation_date": "2026-10-01",
+      "frequency": "monthly",
+      "source": "FRED / underlying US statistical agency",
+      "status": "available"
+    },
+    "us_core_cpi_yoy": {
+      "label": "US core CPI inflation (YoY)",
+      "value": 2.869698382,
+      "unit": "%",
+      "observation_date": "2026-10-01",
+      "frequency": "monthly",
+      "source": "FRED / underlying US statistical agency",
+      "status": "available"
+    },
+    "us_industrial_production_yoy": {
+      "label": "US industrial production (YoY)",
+      "value": 1.659388386,
+      "unit": "%",
+      "observation_date": "2026-10-01",
+      "frequency": "monthly",
+      "source": "FRED / underlying US statistical agency",
+      "status": "available"
+    },
+    "us_real_gdp_yoy": {
+      "label": "US real GDP (YoY)",
+      "value": 2.290199389,
+      "unit": "%",
+      "observation_date": "2026-07-01",
+      "frequency": "quarterly",
+      "source": "FRED / underlying US statistical agency",
+      "status": "available"
+    },
+    "us_pce_yoy": {
+      "label": "US PCE inflation (YoY)",
+      "value": 3.8445887785,
+      "unit": "%",
+      "observation_date": "2026-10-01",
+      "frequency": "monthly",
+      "source": "FRED / underlying US statistical agency",
+      "status": "available"
+    },
+    "us_payroll_change": {
+      "label": "US nonfarm payroll change",
+      "value": 165,
+      "unit": "thousands",
+      "observation_date": "2026-10-01",
+      "frequency": "monthly",
+      "source": "FRED / US BLS",
+      "status": "available"
+    },
+    "india_real_gdp_yoy": {
+      "label": "India real GDP growth (YoY)",
+      "value": 7.8174532184,
+      "unit": "%",
+      "observation_date": "2026-04-01",
+      "frequency": "quarterly",
+      "source": "IMF via FRED",
+      "status": "available"
     },
     "ind_gdp_growth": {
       "label": "India GDP growth",
-      "value": 7.56666179284244,
+      "value": 7.566661793,
       "unit": "%",
       "observation_date": "2025",
-      "previous_value": 7.09927893176518,
-      "previous_date": "2024",
-      "change": 0.4673828610772599,
-      "change_percent": 6.5835258139526065,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "available"
     },
     "chn_gdp_growth": {
       "label": "China GDP growth",
-      "value": 4.95994886240992,
+      "value": 4.9599488624,
       "unit": "%",
       "observation_date": "2025",
-      "previous_value": 4.95830378788091,
-      "previous_date": "2024",
-      "change": 0.0016450745290104152,
-      "change_percent": 0.0331781713946544,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "available"
     },
     "usa_gdp_growth": {
       "label": "United States GDP growth",
-      "value": 2.16138195623856,
+      "value": 2.1613819562,
       "unit": "%",
       "observation_date": "2025",
-      "previous_value": 2.79318715363841,
-      "previous_date": "2024",
-      "change": -0.6318051973998502,
-      "change_percent": -22.619508205057425,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "available"
     },
     "deu_gdp_growth": {
       "label": "Germany GDP growth",
-      "value": 0.239578342117881,
+      "value": 0.2395783421,
       "unit": "%",
       "observation_date": "2025",
-      "previous_value": -0.495851897260366,
-      "previous_date": "2024",
-      "change": 0.735430239378247,
-      "change_percent": -148.3165121363005,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "available"
     },
     "sau_gdp_growth": {
       "label": "Saudi Arabia GDP growth",
-      "value": 4.50246560191663,
+      "value": 4.5024656019,
       "unit": "%",
       "observation_date": "2025",
-      "previous_value": 2.64893068308965,
-      "previous_date": "2024",
-      "change": 1.85353491882698,
-      "change_percent": 69.97294910960301,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "available"
     },
     "ind_inflation": {
       "label": "India CPI inflation",
-      "value": 2.39884954182294,
+      "value": 2.3988495418,
       "unit": "%",
       "observation_date": "2025",
-      "previous_value": 4.9530355097366,
-      "previous_date": "2024",
-      "change": -2.5541859679136603,
-      "change_percent": -51.56809320047637,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "available"
     },
     "chn_inflation": {
       "label": "China CPI inflation",
-      "value": 0.0595646916565402,
+      "value": 0.0595646917,
       "unit": "%",
       "observation_date": "2025",
-      "previous_value": 0.218128938439177,
-      "previous_date": "2024",
-      "change": -0.1585642467826368,
-      "change_percent": -72.69289802501413,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "available"
     },
     "usa_inflation": {
       "label": "United States CPI inflation",
-      "value": 2.94952520485207,
+      "value": 2.9495252041,
       "unit": "%",
       "observation_date": "2024",
-      "previous_value": 4.11633838374487,
-      "previous_date": "2023",
-      "change": -1.1668131788928005,
-      "change_percent": -28.345900412377745,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "available"
     },
     "deu_inflation": {
       "label": "Germany CPI inflation",
-      "value": 2.17178770949721,
+      "value": 2.1717877095,
       "unit": "%",
       "observation_date": "2025",
-      "previous_value": 2.2564981433876,
-      "previous_date": "2024",
-      "change": -0.08471043389039012,
-      "change_percent": -3.754066190509575,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "available"
     },
     "sau_inflation": {
       "label": "Saudi Arabia CPI inflation",
-      "value": 2.03559944812264,
+      "value": 2.0355994481,
       "unit": "%",
       "observation_date": "2025",
-      "previous_value": 1.50098521057891,
-      "previous_date": "2024",
-      "change": 0.5346142375437297,
-      "change_percent": 35.61755530805903,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "available"
     }
   },
-  "errors": [
-    {
-      "indicator": "us_cpi_index",
-      "error": "The read operation timed out"
-    },
-    {
-      "indicator": "us_core_cpi_index",
-      "error": "The read operation timed out"
-    },
-    {
-      "indicator": "us_unemployment",
-      "error": "The read operation timed out"
-    },
-    {
-      "indicator": "fed_funds",
-      "error": "The read operation timed out"
-    },
-    {
-      "indicator": "us_10y",
-      "error": "The read operation timed out"
-    },
-    {
-      "indicator": "us_real_gdp",
-      "error": "The read operation timed out"
-    },
-    {
-      "indicator": "us_industrial_production",
-      "error": "The read operation timed out"
-    },
-    {
-      "indicator": "us_pce_price_index",
-      "error": "The read operation timed out"
-    },
-    {
-      "indicator": "us_payrolls",
-      "error": "The read operation timed out"
-    },
-    {
-      "indicator": "india_10y",
-      "error": "The read operation timed out"
-    },
-    {
-      "indicator": "india_real_gdp",
-      "error": "The read operation timed out"
-    },
-    {
-      "indicator": "us_cpi_yoy",
-      "error": "'us_cpi_index'"
-    },
-    {
-      "indicator": "us_core_cpi_yoy",
-      "error": "'us_core_cpi_index'"
-    },
-    {
-      "indicator": "us_industrial_production_yoy",
-      "error": "'us_industrial_production'"
-    },
-    {
-      "indicator": "us_real_gdp_yoy",
-      "error": "'us_real_gdp'"
-    },
-    {
-      "indicator": "us_pce_yoy",
-      "error": "'us_pce_price_index'"
-    },
-    {
-      "indicator": "us_payroll_change",
-      "error": "'us_payrolls'"
-    },
-    {
-      "indicator": "india_real_gdp_yoy",
-      "error": "'india_real_gdp'"
-    }
-  ],
+  "errors": [],
   "methodology": "US monthly/quarterly series from FRED CSV downloads; India 10Y yield is an OECD series via FRED and India quarterly real GDP is an IMF series via FRED. US YoY inflation/growth rates are calculated from published index observations. India, China, US, Germany and Saudi Arabia annual GDP growth and CPI inflation are from World Bank Open Data. Daily FII/FPI and DII flows are from NSE India and marked provisional. Annual World Bank observations are not current monthly prints and may lag.",
   "limitations": [
     "No consensus estimates or surprise calculations are supplied.",
