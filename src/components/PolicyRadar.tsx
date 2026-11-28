@@ -30,7 +30,14 @@ const policySectors: PolicySector[] = [
   { name: 'Drones & components', investment: 595, asOf: '31 Mar 2026', marketKey: 'infrastructure', category: 'Emerging technology', opportunity: 'Industrial, agricultural, defence-support and mapping applications.', watch: 'Repeat orders, certification, component localisation and unit economics.', risk: 'Small current scale, regulation, procurement dependence and uncertain demand.' },
 ];
 
-const sourcePli = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335931&lang=1&reg=3';
+
+const strategicMissions = [
+  { name: 'Semiconductors & chip ecosystem', amount: '₹1,27,500 cr', budget: 'Semicon 2.0 approved Jul 2026', evidence: '12 manufacturing units approved under Semicon 1.0; 5 had started commercial production by Oct 2026.', opportunity: 'Chip design, fabs, advanced packaging, equipment, materials, specialty chemicals and talent.', watch: 'Commercial production, yield rates, customer qualification, localisation and capex execution.', risk: 'Very high capex, long gestation, technology obsolescence and global oversupply.', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333716&lang=1&reg=3' },
+  { name: 'Rooftop solar & distributed energy', amount: '₹75,021 cr', budget: 'PM Surya Ghar programme outlay', evidence: '65.26 lakh households benefited and 19.1 GW commissioned as of 2 Nov 2026.', opportunity: 'Rooftop EPC, inverters, modules, storage, smart meters, installation and maintenance.', watch: 'Monthly installations, subsidy releases, DISCOM payments, inverter/module pricing and storage attachment.', risk: 'Execution quality, receivables, subsidy timing, competition and falling equipment prices.', url: 'https://www.pib.gov.in/FactsheetDetails.aspx?ModuleId=16&NoteId=151184&id=151184&lang=1&reg=3' },
+  { name: 'Defence manufacturing & aerospace', amount: '₹1.78 lakh cr', budget: 'FY 2025–26 annual defence production', evidence: 'Record production in FY26; defence exports reached ₹38,424 crore. Private sector contributed about 24% of production.', opportunity: 'Electronics, sensors, drones, engines, components, shipbuilding, maintenance and export supply chains.', watch: 'Order conversion, execution, export approvals, private-sector share and working-capital cycle.', risk: 'Procurement delays, dependence on government orders, technology access and valuation.', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2273824&lang=2&reg=48' },
+  { name: 'Green hydrogen & electrolyser supply chain', amount: '₹17,490 cr', budget: 'SIGHT incentive outlay through FY 2029–30', evidence: 'Awards cover 3,000 MW/year electrolyser manufacturing and 8,62,000 tonnes/year green hydrogen production capacity; about 8,000 tonnes/year commissioned by Feb 2026.', opportunity: 'Electrolysers, renewable power, industrial gases, storage, engineering and low-carbon steel/fertiliser inputs.', watch: 'Actual hydrogen delivered, offtake contracts, delivered cost per kg, electrolyser utilisation and renewable power cost.', risk: 'Cost gap versus grey hydrogen, infrastructure bottlenecks, water availability and weak offtake.', url: 'https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160678&id=160678&lang=2&reg=48' },
+];
+\nconst sourcePli = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335931&lang=1&reg=3';
 const sourceBreakdown = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287008&lang=1&reg=3';
 const sourceNiti = 'https://www.niti.gov.in/node/2454';
 
@@ -62,6 +69,22 @@ export function PolicyRadar({ sectors }: { sectors: LiveSector[] }) {
         <div className="flex items-center gap-2 font-semibold text-info"><ShieldCheck size={14}/> How to read this radar</div>
         <p className="mt-1">This is a government-policy exposure tracker, not a buy list. The investment column is the latest reported realised investment under PLI by sector, not government spending, market capitalisation or future orders; dates differ by scheme. The market column is a separate, delayed sector-index signal. Policy support can coexist with poor returns, weak companies or expensive valuations.</p>
       </div>
+
+      <section className="panel p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-mono text-sm font-semibold text-terminal-hi">Strategic national missions beyond PLI</h3><p className="mt-1 text-[10px] text-terminal-dim">Large policy commitments with measurable execution milestones · official sources linked</p></div><span className="font-mono text-[10px] text-gold">HIGH POLICY PRIORITY</span></div>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          {strategicMissions.map((item) => <article key={item.name} className="rounded-md border border-terminal-border bg-terminal-bg/50 p-3">
+            <div className="flex items-start justify-between gap-3"><h4 className="text-[12px] font-semibold text-terminal-hi">{item.name}</h4><span className="shrink-0 font-mono text-[12px] font-semibold text-gold">{item.amount}</span></div>
+            <p className="mt-1 text-[10px] text-terminal-dim">{item.budget}</p>
+            <div className="mt-3 text-[11px] leading-relaxed"><span className="font-semibold text-bull">Execution evidence: </span><span className="text-terminal-muted">{item.evidence}</span></div>
+            <div className="mt-2 text-[11px] leading-relaxed"><span className="font-semibold text-info">Where the value chain may grow: </span><span className="text-terminal-muted">{item.opportunity}</span></div>
+            <div className="mt-2 text-[11px] leading-relaxed"><span className="font-semibold text-terminal-text">Track: </span><span className="text-terminal-muted">{item.watch}</span></div>
+            <div className="mt-2 text-[11px] leading-relaxed"><span className="font-semibold text-bear">Main risk: </span><span className="text-terminal-muted">{item.risk}</span></div>
+            <a href={item.url} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-[10px] text-info hover:underline"><ExternalLink size={12}/> Open official government source</a>
+          </article>)}
+        </div>
+        <p className="mt-3 text-[10px] text-terminal-dim">Important: programme outlays, incentive ceilings, production values and private investment are different measures. A large headline allocation is not the same as money already spent or revenue earned by listed companies.</p>
+      </section>
 
       <div className="grid gap-4 lg:grid-cols-[1.3fr_0.7fr]">
         <section className="panel p-4">
