@@ -36,7 +36,7 @@ export function SectorScorecard({ initial, sectors, method }: { initial: SectorR
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="font-mono text-[11px] text-terminal-muted">
-          Portfolio weights <span className={Math.abs(totalWeight - 100) < 0.1 ? 'text-bull' : 'text-warn'}>{totalWeight.toFixed(1)}%</span>
+          Your watchlist weights <span className={Math.abs(totalWeight - 100) < 0.1 ? 'text-bull' : 'text-warn'}>{totalWeight.toFixed(1)}%</span>
           {Math.abs(totalWeight - 100) >= 0.1 ? <span className="text-warn"> · target 100%</span> : null}
         </div>
         <button onClick={() => setWeights(defaults)} className="rounded border border-terminal-border px-2 py-1 font-mono text-[10px] uppercase text-terminal-muted hover:text-terminal-text">Reset weights</button>
@@ -63,7 +63,7 @@ export function SectorScorecard({ initial, sectors, method }: { initial: SectorR
       <div className="space-y-1 border-t border-terminal-border pt-3 font-mono text-[10px] leading-relaxed text-terminal-dim">
         <p>{method ?? 'Score is a momentum-only screening measure; not a recommendation or forecast.'}</p>
         <p>Source: Yahoo Finance via yfinance daily sector-index history. Data may be delayed. Relative strength = sector 5-day return minus NIFTY 50 5-day return.</p>
-        <p>Breadth (percentage of constituents advancing) and sector-specific institutional flows are not included; they are not estimated. Portfolio weights are editable planning inputs, not live holdings.</p>
+        <p>Breadth (percentage of constituents advancing) and sector-specific institutional flows are not included; they are not estimated. Weights start at zero and are your own planning inputs, not recommendations or live holdings.</p>
       </div>
     </div>
   );
