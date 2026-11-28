@@ -37,7 +37,8 @@ const strategicMissions = [
   { name: 'Defence manufacturing & aerospace', amount: '₹1.78 lakh cr', budget: 'FY 2025–26 annual defence production', evidence: 'Record production in FY26; defence exports reached ₹38,424 crore. Private sector contributed about 24% of production.', opportunity: 'Electronics, sensors, drones, engines, components, shipbuilding, maintenance and export supply chains.', watch: 'Order conversion, execution, export approvals, private-sector share and working-capital cycle.', risk: 'Procurement delays, dependence on government orders, technology access and valuation.', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2273824&lang=2&reg=48' },
   { name: 'Green hydrogen & electrolyser supply chain', amount: '₹17,490 cr', budget: 'SIGHT incentive outlay through FY 2029–30', evidence: 'Awards cover 3,000 MW/year electrolyser manufacturing and 8,62,000 tonnes/year green hydrogen production capacity; about 8,000 tonnes/year commissioned by Feb 2026.', opportunity: 'Electrolysers, renewable power, industrial gases, storage, engineering and low-carbon steel/fertiliser inputs.', watch: 'Actual hydrogen delivered, offtake contracts, delivered cost per kg, electrolyser utilisation and renewable power cost.', risk: 'Cost gap versus grey hydrogen, infrastructure bottlenecks, water availability and weak offtake.', url: 'https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160678&id=160678&lang=2&reg=48' },
 ];
-\nconst sourcePli = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335931&lang=1&reg=3';
+
+const sourcePli = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335931&lang=1&reg=3';
 const sourceBreakdown = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287008&lang=1&reg=3';
 const sourceNiti = 'https://www.niti.gov.in/node/2454';
 
