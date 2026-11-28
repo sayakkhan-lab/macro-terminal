@@ -184,7 +184,7 @@ def main():
         "status": "partial" if errors else "available",
         "indicators": indicators,
         "errors": errors,
-        "methodology": "US monthly/quarterly series from FRED CSV downloads. YoY calculated from published index observations. India, China, US, Germany and Saudi Arabia annual GDP growth and CPI inflation from World Bank Open Data. Annual World Bank observations are not current monthly prints and may lag.",
+        "methodology": "US monthly/quarterly series from FRED CSV downloads; India 10Y yield is an OECD series via FRED and India quarterly real GDP is an IMF series via FRED. US YoY inflation/growth rates are calculated from published index observations. India, China, US, Germany and Saudi Arabia annual GDP growth and CPI inflation are from World Bank Open Data. Daily FII/FPI and DII flows are from NSE India and marked provisional. Annual World Bank observations are not current monthly prints and may lag.",
         "limitations": ["No consensus estimates or surprise calculations are supplied.", "No India monthly CPI, PMI, official event calendar, or RBI policy probability feed is connected yet.", "FRED graph CSV is a public download route rather than the authenticated FRED API; it may change.", "NSE FII/FPI and DII data are provisional and may be revised; final FPI records are published by NSDL/CDSL."]
     }
     Path("public/data").mkdir(parents=True, exist_ok=True)
