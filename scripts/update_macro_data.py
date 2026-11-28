@@ -24,7 +24,7 @@ FRED = {
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "MacroTerminal/1.0 research dashboard"})
-    with urllib.request.urlopen(req, timeout=45) as r:
+    with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode("utf-8")
 
 def fred_series(series_id):
@@ -117,6 +117,12 @@ def fetch_nse_fii_dii():
     return {"date": latest_date, "rows": latest, "source": "NSE India official website (provisional daily trading activity)", "status": "provisional"}
 
 def main():
+    previous_data = {}
+    try:
+        previous_data = json.loads(Path("public/data/macro.json").read_text(encoding="utf-8"))
+    except Exception:
+        previous_data = {}
+    previous_indicators = previous_data.get("indicators", {})
     indicators, errors = {}, []
     raw = {}
     def fetch_fred_item(item):
@@ -125,13 +131,14 @@ def main():
             return key, fred_series(sid), None
         except Exception as e:
             return key, None, str(e)[:200]
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         fetched = list(pool.map(fetch_fred_item, FRED.items()))
     for key, points, error in fetched:
         sid, label, unit, freq = FRED[key]
         if error:
             errors.append({"indicator": key, "error": error})
-            indicators[key] = {"label": label, "value": None, "unit": unit, "observation_date": None, "source": "FRED", "status": "unavailable", "frequency": freq}
+            old = previous_indicators.get(key)
+            indicators[key] = ({**old, "status": "stale", "last_fetch_error": error} if old and old.get("value") is not None else {"label": label, "value": None, "unit": unit, "observation_date": None, "source": "FRED", "status": "unavailable", "frequency": freq})
         else:
             raw[key] = points
             source_name = "OECD via FRED" if key == "india_10y" else "IMF via FRED" if key == "india_real_gdp" else "FRED / underlying US statistical agency"
@@ -156,6 +163,9 @@ def main():
                 indicators[key] = yoy_record(pts, label, "%", source_name, freq, lag)
         except Exception as e:
             errors.append({"indicator": key, "error": str(e)[:200]})
+            old = previous_indicators.get(key)
+            if old and old.get("value") is not None:
+                indicators[key] = {**old, "status": "stale", "last_fetch_error": str(e)[:200]}
     countries = [("IND","India"),("CHN","China"),("USA","United States"),("DEU","Germany"),("SAU","Saudi Arabia")]
     for suffix, wb_id, label_suffix in [
         ("gdp_growth", "NY.GDP.MKTP.KD.ZG", "GDP growth"),
@@ -172,11 +182,13 @@ def main():
             errors.append({"indicator": f"world_bank_{suffix}", "error": str(e)[:200]})
             for country, country_name in countries:
                 key = f"{country.lower()}_{suffix}"
-                indicators[key] = {"label": f"{country_name} {label_suffix}", "value": None, "unit": "%", "observation_date": None, "source": "World Bank Open Data", "frequency": "annual", "status": "unavailable"}
+                old = previous_indicators.get(key)
+                indicators[key] = ({**old, "status": "stale", "last_fetch_error": str(e)[:200]} if old and old.get("value") is not None else {"label": f"{country_name} {label_suffix}", "value": None, "unit": "%", "observation_date": None, "source": "World Bank Open Data", "frequency": "annual", "status": "unavailable"})
     try:
         fii_dii = fetch_nse_fii_dii()
     except Exception as e:
-        fii_dii = {"date": None, "rows": [], "source": "NSE India", "status": "unavailable", "error": str(e)[:240]}
+        old_flows = previous_data.get("fii_dii") or {}
+        fii_dii = ({**old_flows, "status": "stale", "error": str(e)[:240]} if old_flows.get("rows") else {"date": None, "rows": [], "source": "NSE India", "status": "unavailable", "error": str(e)[:240]})
         errors.append({"indicator": "india_fii_dii", "error": str(e)[:200]})
     result = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -184,6 +196,7 @@ def main():
         "status": "partial" if errors else "available",
         "indicators": indicators,
         "errors": errors,
+        "stale_fields": [key for key, value in indicators.items() if value.get("status") == "stale"] + (["india_fii_dii"] if fii_dii.get("status") == "stale" else []),
         "methodology": "US monthly/quarterly series from FRED CSV downloads; India 10Y yield is an OECD series via FRED and India quarterly real GDP is an IMF series via FRED. US YoY inflation/growth rates are calculated from published index observations. India, China, US, Germany and Saudi Arabia annual GDP growth and CPI inflation are from World Bank Open Data. Daily FII/FPI and DII flows are from NSE India and marked provisional. Annual World Bank observations are not current monthly prints and may lag.",
         "limitations": ["No consensus estimates or surprise calculations are supplied.", "No India monthly CPI, PMI, official event calendar, or RBI policy probability feed is connected yet.", "FRED graph CSV is a public download route rather than the authenticated FRED API; it may change.", "NSE FII/FPI and DII data are provisional and may be revised; final FPI records are published by NSDL/CDSL."]
     }
