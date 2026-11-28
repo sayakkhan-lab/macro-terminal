@@ -1,0 +1,108 @@
+import { useMemo, useState } from 'react';
+import { ExternalLink, ShieldCheck, Factory, TrendingUp, Info } from 'lucide-react';
+import type { LiveSector } from '@/components/SectorScorecard';
+
+type PolicySector = {
+  name: string;
+  investment: number;
+  marketKey: string;
+  category: string;
+  opportunity: string;
+  watch: string;
+  risk: string;
+};
+
+const policySectors: PolicySector[] = [
+  { name: 'High-efficiency solar PV modules', investment: 64873, marketKey: 'energy', category: 'Clean energy', opportunity: 'Domestic module capacity, upstream materials, manufacturing equipment and grid integration.', watch: 'Capacity utilisation, cell and wafer localisation, module prices, import duties and project execution.', risk: 'Oversupply, falling module prices, policy changes and dependence on imported upstream inputs.' },
+  { name: 'Pharmaceutical drugs', investment: 45158, marketKey: 'pharma', category: 'Healthcare', opportunity: 'Scaled drug manufacturing, complex generics, APIs and export-oriented production.', watch: 'USFDA observations, export growth, product mix, R&D and pricing pressure.', risk: 'Regulatory compliance, US pricing pressure and customer concentration.' },
+  { name: 'Automobiles & auto components', investment: 44326, marketKey: 'auto', category: 'Mobility', opportunity: 'EV supply chains, components, precision manufacturing and domestic value addition.', watch: 'Vehicle demand, order books, localisation, margins and EV adoption economics.', risk: 'Demand cyclicality, commodity costs, technology transitions and valuation.' },
+  { name: 'Specialty steel', investment: 23896, marketKey: 'metals', category: 'Industrial materials', opportunity: 'Value-added steel, alloy products and import substitution for specialised grades.', watch: 'Capacity ramp-up, spreads, raw-material costs and end-market demand.', risk: 'Global steel cycles, Chinese supply, energy costs and capital intensity.' },
+  { name: 'Large-scale electronics manufacturing', investment: 20580, marketKey: 'it', category: 'Electronics', opportunity: 'Contract manufacturing, components, supply-chain localisation and exports.', watch: 'Domestic value addition, export mix, customer concentration and incentive-linked milestones.', risk: 'Thin margins, imported components, customer concentration and rapid product cycles.' },
+  { name: 'Food products', investment: 9207, marketKey: 'fmcg', category: 'Consumer & food', opportunity: 'Processed foods, value-added ingredients, cold chains and branded exports.', watch: 'Capacity utilisation, distribution, raw-material costs and export approvals.', risk: 'Agricultural price volatility, food safety, working capital and fragmented supply.' },
+  { name: 'Textile products', investment: 8117, marketKey: 'fmcg', category: 'Consumer & exports', opportunity: 'Man-made fibres, technical textiles, processing and export-oriented capacity.', watch: 'Export orders, utilisation, input costs and movement into higher-value products.', risk: 'Global demand, cotton/MMF price swings and competition from Bangladesh, Vietnam and China.' },
+  { name: 'White goods (ACs & LEDs)', investment: 6409, marketKey: 'auto', category: 'Consumer durables', opportunity: 'Component manufacturing, compressors, motors, electronics and local supply chains.', watch: 'Summer demand, component localisation, inventory and margins.', risk: 'Seasonality, imports, commodity prices and intense competition.' },
+  { name: 'Telecom & networking products', investment: 5278, marketKey: 'it', category: 'Digital infrastructure', opportunity: 'Telecom equipment, optical networks, 5G/6G supply chain and exports.', watch: 'Operator capex, export wins, order execution and domestic content.', risk: 'Long sales cycles, customer concentration and global price competition.' },
+  { name: 'Bulk drugs / APIs', investment: 5070, marketKey: 'pharma', category: 'Healthcare supply chain', opportunity: 'Critical starting materials, APIs and reduced import dependence.', watch: 'Plant approvals, environmental compliance, cost competitiveness and offtake.', risk: 'China price competition, compliance costs and chemical input volatility.' },
+  { name: 'Advanced chemistry cell batteries', investment: 4570, marketKey: 'auto', category: 'Energy storage', opportunity: 'Cell manufacturing, battery materials, recycling and stationary storage.', watch: 'Cell yields, technology choice, localisation, gigafactory ramp-up and customer contracts.', risk: 'Technology obsolescence, imported materials, execution and high capital requirements.' },
+  { name: 'Medical devices', investment: 1151, marketKey: 'pharma', category: 'Healthcare manufacturing', opportunity: 'Domestic devices, diagnostics, imaging components and import substitution.', watch: 'Regulatory approvals, hospital procurement, product quality and distribution.', risk: 'Regulatory barriers, reimbursement and dependence on imported components.' },
+  { name: 'IT hardware 2.0', investment: 908, marketKey: 'it', category: 'Electronics', opportunity: 'Servers, laptops, hardware assembly and component ecosystem.', watch: 'Local value addition, enterprise demand, exports and incentive utilisation.', risk: 'Low margins, imported parts and global supply-chain concentration.' },
+  { name: 'Drones & components', investment: 595, marketKey: 'infrastructure', category: 'Emerging technology', opportunity: 'Industrial, agricultural, defence-support and mapping applications.', watch: 'Repeat orders, certification, component localisation and unit economics.', risk: 'Small current scale, regulation, procurement dependence and uncertain demand.' },
+];
+
+const sourcePli = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287008&lang=1&reg=3';
+const sourceNiti = 'https://www.niti.gov.in/node/2454';
+
+function moneyCr(value: number) {
+  return '₹' + value.toLocaleString('en-IN') + ' cr';
+}
+function pct(value: number | null | undefined) {
+  return value == null ? 'N/A' : (value > 0 ? '+' : '') + value.toFixed(2) + '%';
+}
+
+export function PolicyRadar({ sectors }: { sectors: LiveSector[] }) {
+  const [filter, setFilter] = useState('All');
+  const [expanded, setExpanded] = useState<string | null>('High-efficiency solar PV modules');
+  const market = useMemo(() => new Map(sectors.map((s) => [s.key, s])), [sectors]);
+  const categories = ['All', ...Array.from(new Set(policySectors.map((s) => s.category)))];
+  const visible = policySectors.filter((s) => filter === 'All' || s.category === filter);
+  const total = policySectors.reduce((sum, s) => sum + s.investment, 0);
+  const strongest = [...policySectors].map((s) => ({ ...s, move: market.get(s.marketKey)?.change_5d_percent ?? null })).sort((a,b) => (b.move ?? -999) - (a.move ?? -999));
+  return (
+    <div className="space-y-5">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">PLI approved outlay</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">₹1.91L cr</div><div className="mt-1 text-[10px] text-terminal-dim">14 strategic sectors · NITI Aayog</div></div>
+        <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">Actual investment</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">₹2.40L cr</div><div className="mt-1 text-[10px] text-terminal-dim">Reported through 31 Mar 2026</div></div>
+        <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">Production / sales</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">₹—</div><div className="mt-1 text-[10px] text-terminal-dim">Not shown in this sector-level table</div></div>
+        <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">Jobs generated</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">14.15 lakh</div><div className="mt-1 text-[10px] text-terminal-dim">Direct + indirect, aggregate programme figure</div></div>
+      </div>
+
+      <div className="rounded-md border border-info/30 bg-info/5 p-3 text-[11px] leading-relaxed text-terminal-text">
+        <div className="flex items-center gap-2 font-semibold text-info"><ShieldCheck size={14}/> How to read this radar</div>
+        <p className="mt-1">This is a government-policy exposure tracker, not a buy list. The investment column is reported realised investment under PLI by sector, not government spending, market capitalisation or future orders. The market column is a separate, delayed sector-index signal. Policy support can coexist with poor returns, weak companies or expensive valuations.</p>
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-[1.3fr_0.7fr]">
+        <section className="panel p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-mono text-sm font-semibold text-terminal-hi">Where policy money has translated into investment</h3><p className="mt-1 text-[10px] text-terminal-dim">Sector-wise realised investment reported by DPIIT / Ministry of Commerce</p></div><span className="font-mono text-[10px] text-terminal-muted">₹ crore</span></div>
+          <div className="mt-4 space-y-3">
+            {[...policySectors].sort((a,b)=>b.investment-a.investment).slice(0,8).map((s) => (
+              <div key={s.name}>
+                <div className="mb-1 flex items-center justify-between gap-3 text-[11px]"><span className="text-terminal-text">{s.name}</span><span className="font-mono text-terminal-hi">{moneyCr(s.investment)}</span></div>
+                <div className="h-2 overflow-hidden rounded bg-terminal-bg"><div className="h-full rounded bg-gold" style={{width: (s.investment / 64873 * 100) + '%'}} /></div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-[10px] text-terminal-dim">The 14 sector values sum to approximately {moneyCr(total)}; the official programme aggregate is reported as over ₹2.40 lakh crore. Rounding and reporting cut-offs can cause small differences.</p>
+        </section>
+        <section className="panel p-4">
+          <h3 className="font-mono text-sm font-semibold text-terminal-hi">Policy × market check</h3>
+          <p className="mt-1 text-[10px] text-terminal-dim">Related index 5-day move. One index may proxy several policy themes.</p>
+          <div className="mt-3 space-y-2">{strongest.slice(0,7).map((s) => <div key={s.name} className="flex items-center justify-between gap-2 border-b border-terminal-border/60 pb-2 text-[11px]"><span className="min-w-0 text-terminal-text">{s.name}</span><span className={`shrink-0 font-mono ${s.move == null ? 'text-terminal-dim' : s.move >= 0 ? 'text-bull' : 'text-bear'}`}>{pct(s.move)}</span></div>)}</div>
+          <p className="mt-3 text-[10px] text-terminal-dim">This is not a causal link. The mapping is an indicative sector proxy, not a constituent-level exposure calculation.</p>
+        </section>
+      </div>
+
+      <section className="panel p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-mono text-sm font-semibold text-terminal-hi">14 PLI-supported sectors — opportunity & risk map</h3><p className="mt-1 text-[10px] text-terminal-dim">Select a sector to see what could grow and what evidence to monitor.</p></div><select value={filter} onChange={(e)=>setFilter(e.target.value)} className="rounded border border-terminal-border bg-terminal-bg px-2 py-1.5 text-[11px] text-terminal-text">{categories.map((c)=><option key={c}>{c}</option>)}</select></div>
+        <div className="mt-3 divide-y divide-terminal-border/70">
+          {visible.map((s) => { const m = market.get(s.marketKey); const isOpen = expanded === s.name; return <div key={s.name} className="py-3">
+            <button onClick={()=>setExpanded(isOpen ? null : s.name)} className="flex w-full flex-wrap items-center justify-between gap-2 text-left">
+              <span className="flex items-center gap-2 text-[12px] font-medium text-terminal-hi"><Factory size={14} className="text-gold"/>{s.name}</span>
+              <span className="flex items-center gap-3 font-mono text-[10px]"><span className="text-terminal-muted">{moneyCr(s.investment)} invested</span><span className={m?.change_5d_percent == null ? 'text-terminal-dim' : m.change_5d_percent >= 0 ? 'text-bull' : 'text-bear'}>{pct(m?.change_5d_percent)} · 1W</span></span>
+            </button>
+            {isOpen && <div className="mt-3 grid gap-3 pl-6 text-[11px] sm:grid-cols-3"><div><div className="font-semibold text-bull">Potential growth areas</div><p className="mt-1 leading-relaxed text-terminal-muted">{s.opportunity}</p></div><div><div className="font-semibold text-info">What to monitor</div><p className="mt-1 leading-relaxed text-terminal-muted">{s.watch}</p></div><div><div className="font-semibold text-bear">Key risks</div><p className="mt-1 leading-relaxed text-terminal-muted">{s.risk}</p></div></div>}
+          </div>; })}
+        </div>
+      </section>
+
+      <section className="panel p-4">
+        <h3 className="font-mono text-sm font-semibold text-terminal-hi">Primary sources & methodology</h3>
+        <div className="mt-3 space-y-2 text-[11px]">
+          <a className="flex items-start gap-2 text-info hover:underline" href={sourcePli} target="_blank" rel="noreferrer"><ExternalLink size={13}/> PIB / Ministry of Commerce, 21 Jul 2026 — sector-wise realised PLI investment through 31 Mar 2026; programme jobs and exports.</a>
+          <a className="flex items-start gap-2 text-info hover:underline" href={sourceNiti} target="_blank" rel="noreferrer"><ExternalLink size={13}/> NITI Aayog — approved PLI financial outlay by sector (₹1,91,049 crore).</a>
+          <p className="flex items-start gap-2 leading-relaxed text-terminal-dim"><Info size={13} className="mt-0.5 shrink-0"/> Government scheme amounts are historical reported figures, not real-time feeds. Sector investment values are actual investment reported by scheme administrators; PLI outlay is a separate approved incentive ceiling. Market moves are sourced separately from the market feed and may be delayed/unofficial.</p>
+        </div>
+      </section>
+    </div>
+  );
+}
