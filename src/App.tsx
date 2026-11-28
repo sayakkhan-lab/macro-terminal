@@ -137,7 +137,7 @@ function App() {
     value: q.value == null ? null : fmt(q.value), unit: q.unit === 'USD/bbl' ? '$/bbl' : q.unit === 'USD/oz' ? '$/oz' : q.unit === '%' ? '%' : undefined,
     change: q.change_percent == null ? null : `${q.change_percent >= 0 ? '+' : ''}${q.change_percent.toFixed(2)}%`,
     trend: q.change_percent == null || q.change_percent === 0 ? 'flat' as const : q.change_percent > 0 ? 'up' as const : 'down' as const,
-    spark: [], status: q.value == null ? 'down' as const : 'delayed' as const, sessionDate: q.session_date,
+    spark: [], status: q.value == null ? 'down' as const : 'delayed' as const, sessionDate: q.session_date, source: marketFeed?.source,
   })) : [];
   const macroTiles = macroFeed ? [
     ...Object.entries(macroFeed.indicators).map(([id, item]) => ({
@@ -149,6 +149,7 @@ function App() {
       trend: item.change == null || item.change === 0 ? 'flat' as const : item.change > 0 ? 'up' as const : 'down' as const,
       spark: [], status: item.value == null ? 'down' as const : 'delayed' as const,
       sessionDate: item.observation_date ? `${item.observation_date} · ${item.frequency}` : item.frequency,
+      source: item.source,
     })),
     ...(macroFeed.fii_dii?.rows ?? []).map((row) => ({
       id: `flow-${row.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
@@ -160,6 +161,7 @@ function App() {
       trend: row.net_value_cr > 0 ? 'up' as const : row.net_value_cr < 0 ? 'down' as const : 'flat' as const,
       spark: [], status: 'delayed' as const,
       sessionDate: `${row.date} · provisional`,
+      source: macroFeed?.fii_dii?.source ?? 'NSE India',
     })),
   ] : [];
   const active = tabs.find((t) => t.id === tab)!;
