@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-28",
+  "data_releases": [],
+  "regime": {
+    "india": null,
+    "us": null,
+    "changed_since_last_week": null,
+    "evidence": "Anthropic API rejected the configured key (HTTP 401). Create a fresh API key in the Anthropic Console and replace the ANTHROPIC_API_KEY GitHub secret."
+  },
+  "policy_outlook": {
+    "rbi": {
+      "next_meeting": null,
+      "expected_action": "Insufficient data",
+      "probability_shift": "Insufficient data",
+      "reasoning": "No verified official releases or policy pricing supplied."
+    },
+    "fed": {
+      "next_meeting": null,
+      "expected_action": "Insufficient data",
+      "probability_shift": "Insufficient data",
+      "reasoning": "No verified official releases or policy pricing supplied."
+    }
+  },
+  "india_flows_and_currency": {
+    "fpi_view": "Insufficient data \u2014 FPI/DII feed not connected.",
+    "inr_drivers": "Only USD/INR quote supplied; other drivers unverified.",
+    "rbi_intervention_risk": "Low"
+  },
+  "sector_analysis": [],
+  "interaction_effects": "Insufficient verified sector and macro data for robust interaction analysis.",
+  "morning_brief": {
+    "top_3": [
+      {
+        "headline": "Market-data-only briefing",
+        "so_what": "Anthropic API rejected the configured key (HTTP 401). Create a fresh API key in the Anthropic Console and replace the ANTHROPIC_API_KEY GitHub secret.",
+        "action_items": [
+          "Verify official releases and market quotes before portfolio decisions."
+        ]
+      }
+    ],
+    "sectors_to_watch": {
+      "accumulate": [],
+      "avoid": []
+    },
+    "key_events_next_7_days": [],
+    "net_sentiment": "NEUTRAL",
+    "sentiment_score": 0
+  },
+  "data_quality": {
+    "missing_fields": [
+      "CPI/GDP/PMI actuals and consensus",
+      "FPI/DII flows",
+      "India 10Y yield",
+      "sector breadth and relative strength",
+      "official RBI/Fed policy pricing",
+      "verified economic calendar"
+    ],
+    "stale_fields": [],
+    "unverified_sources": [
+      "Yahoo Finance via yfinance is unofficial and may be delayed"
+    ],
+    "limitations": [
+      "Anthropic API rejected the configured key (HTTP 401). Create a fresh API key in the Anthropic Console and replace the ANTHROPIC_API_KEY GitHub secret.",
+      "Research context only; not investment advice."
+    ]
+  },
+  "tomorrow_market_flip_factor": "Insufficient verified data to identify a reliable flip factor."
+}
