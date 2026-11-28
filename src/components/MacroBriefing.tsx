@@ -369,9 +369,13 @@ function BriefingView({ briefing }: { briefing: MacroBriefing }) {
           <div>
             <p className="font-mono text-[10px] uppercase tracking-wider text-terminal-dim">RBI Intervention Risk</p>
             <div className="mt-1">
-              <Tag tone={b.india_flows_and_currency.rbi_intervention_risk === 'High' ? 'bear' : b.india_flows_and_currency.rbi_intervention_risk === 'Medium' ? 'warn' : 'bull'}>
-                {b.india_flows_and_currency.rbi_intervention_risk}
-              </Tag>
+              {b.india_flows_and_currency.rbi_intervention_risk === null ? (
+                <span className="font-mono text-[11px] text-terminal-dim">Insufficient data</span>
+              ) : (
+                <Tag tone={b.india_flows_and_currency.rbi_intervention_risk === 'High' ? 'bear' : b.india_flows_and_currency.rbi_intervention_risk === 'Medium' ? 'warn' : 'bull'}>
+                  {b.india_flows_and_currency.rbi_intervention_risk}
+                </Tag>
+              )}
             </div>
           </div>
         </div>
