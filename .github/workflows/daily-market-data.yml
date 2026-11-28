@@ -1,9 +1,12 @@
-
 name: Update daily market data and publish site
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'public/data/market.json'
   schedule:
-    - cron: '30 23 * * 1-6'
+    - cron: '30 23 * * *'
   workflow_dispatch:
 
 permissions:
