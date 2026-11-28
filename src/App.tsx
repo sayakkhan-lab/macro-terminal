@@ -29,6 +29,8 @@ import {
 
 type MarketQuote = { symbol: string; label: string; unit: string; value: number | null; previous_close: number | null; change_percent: number | null; session_date: string | null; status: string };
 type MarketFeed = { generated_at_utc: string | null; source: string; data_status: string; quotes: Record<string, MarketQuote>; errors?: { symbol: string; error: string }[]; disclaimer: string };
+type MacroIndicator = { label: string; value: number | null; unit: string; observation_date: string | null; previous_value?: number | null; change?: number | null; change_percent?: number | null; frequency: string; source: string; status: string; calculation?: string };
+type MacroFeed = { generated_at_utc: string; status: string; indicators: Record<string, MacroIndicator>; errors?: { indicator: string; error: string }[]; methodology: string; limitations: string[] };
 
 function fmt(value: number | null, digits = 2) {
   return value === null || !Number.isFinite(value) ? 'N/A' : value.toLocaleString('en-IN', { maximumFractionDigits: digits, minimumFractionDigits: digits });
@@ -104,6 +106,7 @@ const tabs: { id: Tab; label: string; sub: string; icon: typeof Activity }[] = [
 function App() {
   const [tab, setTab] = useState<Tab>('pulse');
   const [marketFeed, setMarketFeed] = useState<MarketFeed | null>(null);
+  const [macroFeed, setMacroFeed] = useState<MacroFeed | null>(null);
   const [feedMessage, setFeedMessage] = useState('Loading latest available market data…');
   useEffect(() => {
     let active = true;
@@ -115,8 +118,17 @@ function App() {
         if (active) { setMarketFeed(data); setFeedMessage(data.generated_at_utc ? `Feed generated ${new Date(data.generated_at_utc).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST` : 'No automated data collection has run yet.'); }
       } catch (error) { if (active) setFeedMessage(error instanceof Error ? error.message : 'Market feed unavailable'); }
     };
+    const loadMacro = async () => {
+      try {
+        const response = await fetch(`${import.meta.env.BASE_URL}data/macro.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Macro data request failed (${response.status})`);
+        const data = await response.json() as MacroFeed;
+        if (active) setMacroFeed(data);
+      } catch { if (active) setMacroFeed(null); }
+    };
     load();
-    const timer = window.setInterval(load, 30 * 60 * 1000);
+    loadMacro();
+    const timer = window.setInterval(() => { load(); loadMacro(); }, 30 * 60 * 1000);
     return () => { active = false; window.clearInterval(timer); };
   }, []);
   const liveTiles = marketFeed ? Object.entries(marketFeed.quotes).map(([id, q]) => ({
@@ -125,6 +137,16 @@ function App() {
     change: q.change_percent == null ? null : `${q.change_percent >= 0 ? '+' : ''}${q.change_percent.toFixed(2)}%`,
     trend: q.change_percent == null || q.change_percent === 0 ? 'flat' as const : q.change_percent > 0 ? 'up' as const : 'down' as const,
     spark: [], status: q.value == null ? 'down' as const : 'delayed' as const, sessionDate: q.session_date,
+  })) : [];
+  const macroTiles = macroFeed ? Object.entries(macroFeed.indicators).map(([id, item]) => ({
+    id: `macro-${id}`, label: item.label,
+    region: id.startsWith('india') ? 'India' as const : 'Global' as const,
+    value: item.value == null ? null : fmt(item.value, 2),
+    unit: item.unit,
+    change: item.change == null ? null : `${item.change >= 0 ? '+' : ''}${fmt(item.change, 2)}`,
+    trend: item.change == null || item.change === 0 ? 'flat' as const : item.change > 0 ? 'up' as const : 'down' as const,
+    spark: [], status: item.value == null ? 'down' as const : 'delayed' as const,
+    sessionDate: item.observation_date ? `${item.observation_date} · ${item.frequency}` : item.frequency,
   })) : [];
   const active = tabs.find((t) => t.id === tab)!;
 
@@ -200,10 +222,22 @@ function App() {
           <div className="space-y-5">
             <Panel
               title="Macro Pulse"
-              subtitle="Latest available market quotes · source and session date shown below"
+              subtitle="Market quotes plus published macroeconomic observations · source dates shown on every tile"
               right={<span className="font-mono text-[10px] text-terminal-dim">scheduled market quotes</span>}
             >
               <MacroPulse tiles={liveTiles} />
+              <div className="mt-4 border-t border-terminal-border pt-4">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-mono text-[12px] uppercase tracking-wider text-terminal-muted">Economic Indicators · official statistical sources</h3>
+                  <span className="font-mono text-[10px] text-terminal-dim">{macroFeed?.generated_at_utc ? `Collected ${new Date(macroFeed.generated_at_utc).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST` : 'Macro feed awaiting first run'}</span>
+                </div>
+                <MacroPulse tiles={macroTiles} />
+                <div className="mt-3 font-mono text-[10px] leading-relaxed text-terminal-dim">
+                  <div>{macroFeed?.methodology ?? 'US macro observations are collected from FRED; annual cross-country indicators from World Bank Open Data.'}</div>
+                  {macroFeed?.limitations?.map((item, i) => <div key={i}>• {item}</div>)}
+                  {macroFeed?.errors?.length ? <div className="mt-1 text-bear">Unavailable indicators: {macroFeed.errors.map((e) => e.indicator).join(', ')}</div> : null}
+                </div>
+              </div>
               <div className="mt-3 border-t border-terminal-border pt-3 font-mono text-[10px] leading-relaxed text-terminal-dim">
                 <div>Source: {marketFeed?.source ?? 'Daily feed not configured yet'}</div>
                 <div>{marketFeed?.disclaimer ?? 'Values are not displayed until a successful data fetch. No demo numbers are substituted.'}</div>
@@ -260,7 +294,7 @@ function App() {
         <footer className="mt-10 border-t border-terminal-border pt-4">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-terminal-dim">
             <span>
-              Market Pulse uses a scheduled third-party quote feed; other research modules remain demo placeholders until their sources are connected. Not investment advice.
+              Market quotes are from Yahoo Finance (unofficial/delayed). Macro observations are from FRED and World Bank; other research modules remain demo placeholders until their sources are connected. Not investment advice.
             </span>
             <span>Daily refresh via GitHub Actions · feed may be delayed or unavailable</span>
           </div>
