@@ -21,6 +21,7 @@ export interface PulseTile {
   status: 'live' | 'delayed' | 'down';
   sessionDate?: string | null;
   source?: string;
+  sourceUrl?: string;
 }
 
 export interface RegimeFactor {
