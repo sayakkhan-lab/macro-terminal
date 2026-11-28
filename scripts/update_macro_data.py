@@ -159,7 +159,7 @@ def main():
                 indicators[key] = {"label": label, "value": a["value"]-b["value"], "unit": "thousands", "observation_date": a["date"], "previous_date": b["date"], "source": "FRED / US BLS", "frequency": "monthly", "status": "available", "calculation": "Change from previous reported month."}
             else:
                 freq = "quarterly" if lag == 4 else "monthly"
-                source_name = "OECD via FRED" if key == "india_10y" else "IMF via FRED" if key == "india_real_gdp" else "FRED / underlying US statistical agency"
+                source_name = "OECD via FRED" if key == "india_10y" else "IMF via FRED" if key.startswith("india_real_gdp") else "FRED / underlying US statistical agency"
                 indicators[key] = yoy_record(pts, label, "%", source_name, freq, lag)
         except Exception as e:
             errors.append({"indicator": key, "error": str(e)[:200]})
