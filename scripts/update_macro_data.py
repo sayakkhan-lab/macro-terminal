@@ -17,6 +17,8 @@ FRED = {
     "us_industrial_production": ("INDPRO", "US industrial production index", "index", "monthly"),
     "us_pce_price_index": ("PCEPI", "US PCE price index", "index", "monthly"),
     "us_payrolls": ("PAYEMS", "US nonfarm payrolls", "thousands", "monthly"),
+    "india_10y": ("INDIRLTLT01STM", "India 10Y government bond yield (OECD monthly)", "%", "monthly"),
+    "india_real_gdp": ("NGDPRNSAXDCINQ", "India real GDP", "INR million, not seasonally adjusted", "quarterly"),
 }
 
 def get(url):
@@ -90,6 +92,7 @@ def main():
         ("us_real_gdp_yoy", "us_real_gdp", "US real GDP (YoY)", 4),
         ("us_pce_yoy", "us_pce_price_index", "US PCE inflation (YoY)", 12),
         ("us_payroll_change", "us_payrolls", "US nonfarm payroll change", 1),
+        ("india_real_gdp_yoy", "india_real_gdp", "India real GDP growth (YoY)", 4),
     ]:
         try:
             pts = raw[source_key]
