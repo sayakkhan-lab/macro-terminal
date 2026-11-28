@@ -31,7 +31,7 @@ type MarketQuote = { symbol: string; label: string; unit: string; value: number 
 type MarketFeed = { generated_at_utc: string | null; source: string; data_status: string; quotes: Record<string, MarketQuote>; errors?: { symbol: string; error: string }[]; disclaimer: string };
 type MacroIndicator = { label: string; value: number | null; unit: string; observation_date: string | null; previous_value?: number | null; change?: number | null; change_percent?: number | null; frequency: string; source: string; status: string; calculation?: string };
 type FlowRow = { date: string; category: string; buy_value_cr: number; sell_value_cr: number; net_value_cr: number };
-type MacroFeed = { generated_at_utc: string; status: string; indicators: Record<string, MacroIndicator>; fii_dii?: { date: string | null; rows: FlowRow[]; source: string; status: string; error?: string }; errors?: { indicator: string; error: string }[]; methodology: string; limitations: string[] };
+type MacroFeed = { generated_at_utc: string; status: string; indicators: Record<string, MacroIndicator>; fii_dii?: { date: string | null; rows: FlowRow[]; source: string; status: string; error?: string }; errors?: { indicator: string; error: string }[]; stale_fields?: string[]; methodology: string; limitations: string[] };
 
 function fmt(value: number | null, digits = 2) {
   return value === null || !Number.isFinite(value) ? 'N/A' : value.toLocaleString('en-IN', { maximumFractionDigits: digits, minimumFractionDigits: digits });
@@ -148,7 +148,7 @@ function App() {
       change: item.change == null ? null : `${item.change >= 0 ? '+' : ''}${fmt(item.change, 2)}`,
       trend: item.change == null || item.change === 0 ? 'flat' as const : item.change > 0 ? 'up' as const : 'down' as const,
       spark: [], status: item.value == null ? 'down' as const : 'delayed' as const,
-      sessionDate: item.observation_date ? `${item.observation_date} · ${item.frequency}` : item.frequency,
+      sessionDate: `${item.observation_date ? `${item.observation_date} · ${item.frequency}` : item.frequency}${item.status === 'stale' ? ' · STALE' : ''}`,
       source: item.source,
     })),
     ...(macroFeed.fii_dii?.rows ?? []).map((row) => ({
