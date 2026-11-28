@@ -3,7 +3,7 @@ FRED graph CSV is a public download endpoint (not the authenticated JSON API); i
 convenient but not a formal API contract. Every observation retains its source date.
 World Bank values are annual and must not be mistaken for monthly releases.
 """
-import csv, io, json, urllib.request
+import csv, io, json, urllib.request, requests
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -80,6 +80,42 @@ def world_bank_batch(indicator):
             grouped[code].append({"date": str(item["date"]), "value": float(item["value"])})
     return grouped
 
+def fetch_nse_fii_dii():
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://www.nseindia.com/reports/fii-dii",
+    }
+    session = requests.Session()
+    session.headers.update(headers)
+    session.get("https://www.nseindia.com", timeout=15)
+    session.get("https://www.nseindia.com/reports/fii-dii", timeout=15)
+    response = session.get("https://www.nseindia.com/api/fiidiiTradeReact", timeout=15)
+    response.raise_for_status()
+    rows = response.json()
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("NSE returned an empty or unexpected FII/DII response")
+    parsed = []
+    for row in rows:
+        date_raw = str(row.get("date", ""))
+        try:
+            date_iso = datetime.strptime(date_raw, "%d-%b-%Y").date().isoformat()
+        except Exception:
+            date_iso = date_raw
+        parsed.append({
+            "date": date_iso,
+            "category": str(row.get("category", "")).strip(),
+            "buy_value_cr": float(row.get("buyValue", 0) or 0),
+            "sell_value_cr": float(row.get("sellValue", 0) or 0),
+            "net_value_cr": float(row.get("netValue", 0) or 0),
+        })
+    latest_date = max((x["date"] for x in parsed), default=None)
+    latest = [x for x in parsed if x["date"] == latest_date]
+    if not latest:
+        raise ValueError("Could not identify the latest NSE FII/DII date")
+    return {"date": latest_date, "rows": latest, "source": "NSE India official website (provisional daily trading activity)", "status": "provisional"}
+
 def main():
     indicators, errors = {}, []
     raw = {}
@@ -137,13 +173,19 @@ def main():
             for country, country_name in countries:
                 key = f"{country.lower()}_{suffix}"
                 indicators[key] = {"label": f"{country_name} {label_suffix}", "value": None, "unit": "%", "observation_date": None, "source": "World Bank Open Data", "frequency": "annual", "status": "unavailable"}
+    try:
+        fii_dii = fetch_nse_fii_dii()
+    except Exception as e:
+        fii_dii = {"date": None, "rows": [], "source": "NSE India", "status": "unavailable", "error": str(e)[:240]}
+        errors.append({"indicator": "india_fii_dii", "error": str(e)[:200]})
     result = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "fii_dii": fii_dii,
         "status": "partial" if errors else "available",
         "indicators": indicators,
         "errors": errors,
         "methodology": "US monthly/quarterly series from FRED CSV downloads. YoY calculated from published index observations. India, China, US, Germany and Saudi Arabia annual GDP growth and CPI inflation from World Bank Open Data. Annual World Bank observations are not current monthly prints and may lag.",
-        "limitations": ["No consensus estimates or surprise calculations are supplied.", "No India monthly CPI, India GDP quarterly, PMI, FPI/DII, official event calendar, or RBI policy probability feed is connected yet.", "FRED graph CSV is a public download route rather than the authenticated FRED API; it may change."]
+        "limitations": ["No consensus estimates or surprise calculations are supplied.", "No India monthly CPI, PMI, official event calendar, or RBI policy probability feed is connected yet.", "FRED graph CSV is a public download route rather than the authenticated FRED API; it may change.", "NSE FII/FPI and DII data are provisional and may be revised; final FPI records are published by NSDL/CDSL."]
     }
     Path("public/data").mkdir(parents=True, exist_ok=True)
     Path("public/data/macro.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
