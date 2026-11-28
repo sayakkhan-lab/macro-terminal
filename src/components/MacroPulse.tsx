@@ -44,7 +44,7 @@ export function MacroPulse({ tiles }: { tiles: PulseTile[] }) {
                   {t.label}
                 </p>
                 <p className="mt-0.5 text-[10px] text-terminal-dim">{t.region}{t.sessionDate ? ` · ${t.sessionDate}` : ''}</p>
-                {t.source ? <p className="mt-0.5 truncate font-mono text-[9px] text-terminal-dim" title={t.source}>{t.source}</p> : null}
+                {t.source ? <p className="mt-0.5 truncate font-mono text-[9px] text-terminal-dim" title={t.source}>{t.sourceUrl ? <a href={t.sourceUrl} target="_blank" rel="noreferrer" className="hover:text-info hover:underline">{t.source} ↗</a> : t.source}</p> : null}
               </div>
               <StatusDot status={t.status} />
             </div>
