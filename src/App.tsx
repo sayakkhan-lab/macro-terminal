@@ -13,7 +13,7 @@ import { Panel } from '@/components/ui/Panel';
 import { MacroPulse } from '@/components/MacroPulse';
 import { EconomicRegime } from '@/components/EconomicRegime';
 import { SectorRotation } from '@/components/SectorRotation';
-import { SectorScorecard, LiveSector } from '@/components/SectorScorecard';
+import { SectorScorecard, type LiveSector } from '@/components/SectorScorecard';
 import { EventCalendar } from '@/components/EventCalendar';
 
 import {
