@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-28T07:21:39.444902+00:00",
+  "generated_at_utc": "2026-11-28T07:23:56.912486+00:00",
   "fii_dii": {
     "date": "2026-11-27",
     "rows": [
@@ -268,7 +268,7 @@
       "change": null,
       "change_percent": null,
       "frequency": "quarterly",
-      "source": "FRED / underlying US statistical agency",
+      "source": "IMF via FRED",
       "status": "available",
       "calculation": "Calculated year-over-year from reported index values."
     },
