@@ -3,11 +3,9 @@ import {
   Activity,
   CalendarDays,
   Gauge,
-  Newspaper,
   TrendingUp,
   Workflow,
   Table2,
-  Briefcase,
   Radio,
 } from 'lucide-react';
 
@@ -15,10 +13,8 @@ import { Panel } from '@/components/ui/Panel';
 import { MacroPulse } from '@/components/MacroPulse';
 import { EconomicRegime } from '@/components/EconomicRegime';
 import { SectorRotation } from '@/components/SectorRotation';
-import { SectorScorecard } from '@/components/SectorScorecard';
+import { SectorScorecard, LiveSector } from '@/components/SectorScorecard';
 import { EventCalendar } from '@/components/EventCalendar';
-import { MorningBriefPanel } from '@/components/MorningBrief';
-import { MacroBriefingPanel } from '@/components/MacroBriefing';
 
 import {
   regimeState,
@@ -28,7 +24,7 @@ import {
 } from '@/data/mockData';
 
 type MarketQuote = { symbol: string; label: string; unit: string; value: number | null; previous_close: number | null; change_percent: number | null; session_date: string | null; quote_time?: string | null; quote_interval?: string | null; status: string };
-type MarketFeed = { generated_at_utc: string | null; source: string; data_status: string; quotes: Record<string, MarketQuote>; errors?: { symbol: string; error: string }[]; disclaimer: string };
+type MarketFeed = { generated_at_utc: string | null; source: string; data_status: string; quotes: Record<string, MarketQuote>; sector_indices?: Record<string, LiveSector>; sector_score_method?: string; errors?: { symbol: string; error: string }[]; disclaimer: string };
 type MacroIndicator = { label: string; value: number | null; unit: string; observation_date: string | null; previous_value?: number | null; change?: number | null; change_percent?: number | null; frequency: string; source: string; status: string; calculation?: string };
 type FlowRow = { date: string; category: string; buy_value_cr: number; sell_value_cr: number; net_value_cr: number };
 type MacroFeed = { generated_at_utc: string; status: string; indicators: Record<string, MacroIndicator>; fii_dii?: { date: string | null; rows: FlowRow[]; source: string; status: string; error?: string }; errors?: { indicator: string; error: string }[]; stale_fields?: string[]; methodology: string; limitations: string[] };
@@ -92,16 +88,15 @@ function Ticker({ feed }: { feed: MarketFeed | null }) {
   );
 }
 
-type Tab = 'pulse' | 'regime' | 'rotation' | 'scorecard' | 'calendar' | 'brief' | 'briefing';
+type Tab = 'pulse' | 'regime' | 'rotation' | 'scorecard' | 'risk' | 'calendar';
 
 const tabs: { id: Tab; label: string; sub: string; icon: typeof Activity }[] = [
   { id: 'pulse', label: 'Macro Pulse', sub: 'Indicators & sparklines', icon: Activity },
   { id: 'regime', label: 'Regime', sub: 'Cycle classification', icon: Gauge },
   { id: 'rotation', label: 'Sector Rotation', sub: 'Relative strength', icon: Workflow },
   { id: 'scorecard', label: 'Sector Scorecard', sub: 'Editable weights', icon: Table2 },
+  { id: 'risk', label: 'Risk & Liquidity', sub: 'Rates, FX, commodities & flows', icon: Activity },
   { id: 'calendar', label: 'Calendar', sub: 'Events & prints', icon: CalendarDays },
-  { id: 'brief', label: 'Morning Brief', sub: 'Load JSON brief', icon: Newspaper },
-  { id: 'briefing', label: 'Briefing', sub: 'Strategist schema', icon: Briefcase },
 ];
 
 function App() {
@@ -228,7 +223,7 @@ function App() {
           </div>
         </div>
 
-        {tab !== 'pulse' && (
+        {['regime', 'rotation', 'calendar'].includes(tab) && (
           <div className="mb-4 rounded border border-gold/30 bg-gold/5 px-3 py-2 font-mono text-[11px] leading-relaxed text-terminal-muted">
             DEMO PLACEHOLDER: this module is not connected to verified live sources yet. Do not use its scores, events, classifications, or recommendations for decisions.
           </div>
@@ -285,7 +280,7 @@ function App() {
             title="Sector Scorecard"
             subtitle="Editable portfolio weights · momentum, breadth, flow · demo"
           >
-            <SectorScorecard initial={sectorRows} />
+            <SectorScorecard initial={sectorRows} sectors={Object.entries(marketFeed?.sector_indices ?? {}).map(([key, item]) => ({ key, ...item }))} method={marketFeed?.sector_score_method} />
           </Panel>
         )}
 
@@ -298,21 +293,23 @@ function App() {
           </Panel>
         )}
 
-        {tab === 'brief' && (
-          <Panel
-            title="Morning Macro Brief"
-            subtitle="Load a JSON brief or use the demo · schema-validated"
-          >
-            <MorningBriefPanel />
+        {tab === 'risk' && (
+          <Panel title="Risk & Liquidity Dashboard" subtitle="Cross-asset indicators that influence Indian portfolio risk">
+            <MacroPulse tiles={[
+              ...liveTiles.filter((t) => ['usd_inr', 'brent', 'us_10y', 'dxy', 'gold', 'india_vix'].includes(t.id)),
+              ...macroTiles.filter((t) => ['macro-india_10y', 'macro-fed_funds', 'macro-us_unemployment', 'macro-us_cpi_yoy', 'macro-us_real_gdp_yoy'].includes(t.id)),
+              ...macroTiles.filter((t) => t.id.startsWith('flow-')),
+            ]} />
+            <div className="mt-3 border-t border-terminal-border pt-3 font-mono text-[10px] leading-relaxed text-terminal-dim">
+              Rising US yields and a stronger dollar can tighten global financial conditions; higher crude can worsen India's import bill and inflation; sustained FPI outflows can pressure INR and equities. These are relationships to monitor, not automatic trading signals.
+            </div>
           </Panel>
         )}
-
-        {tab === 'briefing' && <MacroBriefingPanel />}
 
         <footer className="mt-10 border-t border-terminal-border pt-4">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-terminal-dim">
             <span>
-              Market quotes are from Yahoo Finance (unofficial/delayed). Macro observations are from FRED and World Bank; other research modules remain demo placeholders until their sources are connected. Not investment advice.
+              Market quotes and sector-index history are from Yahoo Finance via yfinance (unofficial/delayed). Macro observations are from FRED, IMF/OECD via FRED, World Bank and provisional NSE flows. Regime, rotation and calendar remain research placeholders until verified sources are connected. Not investment advice.
             </span>
             <span>Daily refresh via GitHub Actions · feed may be delayed or unavailable</span>
           </div>
