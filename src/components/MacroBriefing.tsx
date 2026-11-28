@@ -9,7 +9,7 @@ import {
 import { demoBriefing, sampleBriefing } from '@/data/briefing';
 import { Panel, Tag } from '@/components/ui/Panel';
 import { Upload, RotateCcw, FileJson, AlertTriangle } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // --- helpers ----------------------------------------------------------------
 
@@ -126,6 +126,15 @@ const SECTOR_KEYS = [
 
 export function MacroBriefingPanel() {
   const [briefing, setBriefing] = useState<MacroBriefing>(demoBriefing);
+  const [briefingStatus, setBriefingStatus] = useState('Loading automated briefing…');
+  useEffect(() => {
+    let active = true;
+    fetch(import.meta.env.BASE_URL + 'data/briefing.json?t=' + Date.now(), { cache: 'no-store' })
+      .then((response) => { if (!response.ok) throw new Error('Briefing unavailable'); return response.json(); })
+      .then((data) => { if (active && data && Array.isArray(data.data_releases) && Array.isArray(data.sector_analysis) && data.morning_brief && data.policy_outlook && data.regime && data.data_quality) { setBriefing(data); setBriefingStatus('Automated briefing · ' + (data.date || 'date unavailable')); } else if (active) setBriefingStatus('Briefing file has an invalid schema'); })
+      .catch(() => { if (active) setBriefingStatus('No automated briefing generated yet'); });
+    return () => { active = false; };
+  }, []);
   const [error, setError] = useState<string | null>(null);
   const [showPaste, setShowPaste] = useState(false);
   const [pasted, setPasted] = useState('');
@@ -247,7 +256,7 @@ function BriefingView({ briefing }: { briefing: MacroBriefing }) {
       <div className="panel flex flex-wrap items-center justify-between gap-3 p-4">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-wider text-terminal-muted">
-            Strategist Briefing · DEMO
+            Strategist Briefing · AUTOMATED / DATA-LIMITED
           </p>
           <h3 className="mt-0.5 font-mono text-[15px] font-semibold gold-text">
             India-Focused Global Macro Briefing
@@ -265,7 +274,7 @@ function BriefingView({ briefing }: { briefing: MacroBriefing }) {
       </div>
 
       {/* Data releases */}
-      <Panel title="Data Releases" subtitle="Surprise vs consensus · impacts on -5..+5 scale · demo">
+      <Panel title="Data Releases" subtitle="Verified releases only · no release feed connected">
         <div className="space-y-4">
           {b.data_releases.length === 0 && <Empty />}
           {b.data_releases.map((r, i) => {
@@ -313,7 +322,7 @@ function BriefingView({ briefing }: { briefing: MacroBriefing }) {
 
       {/* Regime + Policy */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <Panel title="Regime" subtitle="India & US classification · demo">
+        <Panel title="Regime" subtitle="Regime classification · insufficient macro releases">
           <div className="space-y-2 font-mono text-[12px]">
             <Row label="India regime" value={b.regime.india ?? 'N/A — source down'} />
             <Row label="US regime" value={b.regime.us ?? 'N/A — source down'} />
@@ -333,7 +342,7 @@ function BriefingView({ briefing }: { briefing: MacroBriefing }) {
           </div>
         </Panel>
 
-        <Panel title="Policy Outlook" subtitle="RBI & Fed · demo">
+        <Panel title="Policy Outlook" subtitle="RBI & Fed · no policy-pricing feed connected">
           <div className="space-y-4">
             <PolicyBlock name="RBI" p={b.policy_outlook.rbi} />
             <PolicyBlock name="Fed" p={b.policy_outlook.fed} />
@@ -342,7 +351,7 @@ function BriefingView({ briefing }: { briefing: MacroBriefing }) {
       </div>
 
       {/* Flows & currency */}
-      <Panel title="India Flows & Currency" subtitle="FPI/DII, INR drivers, RBI intervention · demo">
+      <Panel title="India Flows & Currency" subtitle="FPI/DII feed not connected · INR quote context">
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-wider text-terminal-dim">FPI View</p>
@@ -368,7 +377,7 @@ function BriefingView({ briefing }: { briefing: MacroBriefing }) {
       </Panel>
 
       {/* Sector analysis */}
-      <Panel title="Sector Analysis" subtitle="0-100 score, stance, RRG quadrant · demo">
+      <Panel title="Sector Analysis" subtitle="Sector market data not connected">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] border-collapse font-mono text-[12px]">
             <thead>
@@ -423,12 +432,12 @@ function BriefingView({ briefing }: { briefing: MacroBriefing }) {
       </Panel>
 
       {/* Interaction effects */}
-      <Panel title="Interaction Effects" subtitle="Cross-asset & cross-sector linkages · demo">
+      <Panel title="Interaction Effects" subtitle="Market snapshot only; missing datasets identified">
         <p className="text-[13px] leading-relaxed text-terminal-text">{textOrNA(b.interaction_effects)}</p>
       </Panel>
 
       {/* Morning brief */}
-      <Panel title="Morning Brief" subtitle="Top 3, sectors to watch, key events · demo">
+      <Panel title="Morning Brief" subtitle="Market observations; no verified event calendar">
         <div className="grid gap-5 lg:grid-cols-2">
           <div className="space-y-3">
             {b.morning_brief.top_3.map((t, i) => (
