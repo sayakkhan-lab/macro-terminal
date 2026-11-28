@@ -13,6 +13,27 @@ type MacroIndicator = { label: string; value: number | null; unit: string; obser
 type FlowRow = { date: string; category: string; buy_value_cr: number; sell_value_cr: number; net_value_cr: number };
 type MacroFeed = { generated_at_utc: string; status: string; indicators: Record<string, MacroIndicator>; fii_dii?: { date: string | null; rows: FlowRow[]; source: string; status: string; error?: string }; errors?: { indicator: string; error: string }[]; stale_fields?: string[]; methodology: string; limitations: string[] };
 
+const fredSeries: Record<string, string> = {
+  us_cpi_index: 'CPIAUCSL', us_cpi_yoy: 'CPIAUCSL',
+  us_core_cpi_index: 'CPILFESL', us_core_cpi_yoy: 'CPILFESL',
+  us_unemployment: 'UNRATE', fed_funds: 'FEDFUNDS', us_10y: 'DGS10',
+  us_real_gdp: 'GDPC1', us_real_gdp_yoy: 'GDPC1',
+  us_industrial_production: 'INDPRO', us_industrial_production_yoy: 'INDPRO',
+  us_pce_price_index: 'PCEPI', us_pce_yoy: 'PCEPI',
+  us_payrolls: 'PAYEMS', us_payroll_change: 'PAYEMS',
+  india_10y: 'INDIRLTLT01STM', india_real_gdp: 'NGDPRNSAXDCINQ', india_real_gdp_yoy: 'NGDPRNSAXDCINQ',
+};
+function macroSourceUrl(id: string, source: string) {
+  if (source.includes('World Bank')) {
+    const code = id.endsWith('_gdp_growth') ? 'NY.GDP.MKTP.KD.ZG' : 'FP.CPI.TOTL.ZG';
+    const country = id.startsWith('india') ? 'IN' : id.startsWith('china') ? 'CN' : id.startsWith('usa') ? 'US' : id.startsWith('deu') ? 'DE' : 'SA';
+    return `https://data.worldbank.org/indicator/${code}?locations=${country}`;
+  }
+  const series = fredSeries[id];
+  if (series) return `https://fred.stlouisfed.org/series/${series}`;
+  return undefined;
+}
+
 function fmt(value: number | null, digits = 2) {
   return value === null || !Number.isFinite(value) ? 'N/A' : value.toLocaleString('en-IN', { maximumFractionDigits: digits, minimumFractionDigits: digits });
 }
@@ -114,7 +135,7 @@ function App() {
     value: q.value == null ? null : fmt(q.value), unit: q.unit === 'USD/bbl' ? '$/bbl' : q.unit === 'USD/oz' ? '$/oz' : q.unit === '%' ? '%' : undefined,
     change: q.change_percent == null ? null : `${q.change_percent >= 0 ? '+' : ''}${q.change_percent.toFixed(2)}%`,
     trend: q.change_percent == null || q.change_percent === 0 ? 'flat' as const : q.change_percent > 0 ? 'up' as const : 'down' as const,
-    spark: [], status: q.value == null ? 'down' as const : 'delayed' as const, sessionDate: q.quote_time ? `${q.quote_time} · ${q.quote_interval ?? 'bar'}` : q.session_date, source: marketFeed?.source,
+    spark: [], status: q.value == null ? 'down' as const : 'delayed' as const, sessionDate: q.quote_time ? `${q.quote_time} · ${q.quote_interval ?? 'bar'}` : q.session_date, source: marketFeed?.source, sourceUrl: q.symbol ? `https://finance.yahoo.com/quote/${encodeURIComponent(q.symbol)}/` : undefined,
   })) : [];
   const macroTiles = macroFeed ? [
     ...Object.entries(macroFeed.indicators).map(([id, item]) => ({
@@ -126,7 +147,7 @@ function App() {
       trend: item.change == null || item.change === 0 ? 'flat' as const : item.change > 0 ? 'up' as const : 'down' as const,
       spark: [], status: item.value == null ? 'down' as const : 'delayed' as const,
       sessionDate: `${item.observation_date ? `${item.observation_date} · ${item.frequency}` : item.frequency}${item.status === 'stale' ? ' · STALE' : ''}`,
-      source: item.source,
+      source: item.source, sourceUrl: macroSourceUrl(id, item.source),
     })),
     ...(macroFeed.fii_dii?.rows ?? []).map((row) => ({
       id: `flow-${row.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
@@ -138,7 +159,7 @@ function App() {
       trend: row.net_value_cr > 0 ? 'up' as const : row.net_value_cr < 0 ? 'down' as const : 'flat' as const,
       spark: [], status: 'delayed' as const,
       sessionDate: `${row.date} · provisional`,
-      source: macroFeed?.fii_dii?.source ?? 'NSE India',
+      source: macroFeed?.fii_dii?.source ?? 'NSE India', sourceUrl: 'https://www.nseindia.com/reports/fii-dii',
     })),
   ] : [];
   const active = tabs.find((t) => t.id === tab)!;
