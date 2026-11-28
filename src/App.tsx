@@ -30,7 +30,8 @@ import {
 type MarketQuote = { symbol: string; label: string; unit: string; value: number | null; previous_close: number | null; change_percent: number | null; session_date: string | null; status: string };
 type MarketFeed = { generated_at_utc: string | null; source: string; data_status: string; quotes: Record<string, MarketQuote>; errors?: { symbol: string; error: string }[]; disclaimer: string };
 type MacroIndicator = { label: string; value: number | null; unit: string; observation_date: string | null; previous_value?: number | null; change?: number | null; change_percent?: number | null; frequency: string; source: string; status: string; calculation?: string };
-type MacroFeed = { generated_at_utc: string; status: string; indicators: Record<string, MacroIndicator>; errors?: { indicator: string; error: string }[]; methodology: string; limitations: string[] };
+type FlowRow = { date: string; category: string; buy_value_cr: number; sell_value_cr: number; net_value_cr: number };
+type MacroFeed = { generated_at_utc: string; status: string; indicators: Record<string, MacroIndicator>; fii_dii?: { date: string | null; rows: FlowRow[]; source: string; status: string; error?: string }; errors?: { indicator: string; error: string }[]; methodology: string; limitations: string[] };
 
 function fmt(value: number | null, digits = 2) {
   return value === null || !Number.isFinite(value) ? 'N/A' : value.toLocaleString('en-IN', { maximumFractionDigits: digits, minimumFractionDigits: digits });
@@ -138,16 +139,29 @@ function App() {
     trend: q.change_percent == null || q.change_percent === 0 ? 'flat' as const : q.change_percent > 0 ? 'up' as const : 'down' as const,
     spark: [], status: q.value == null ? 'down' as const : 'delayed' as const, sessionDate: q.session_date,
   })) : [];
-  const macroTiles = macroFeed ? Object.entries(macroFeed.indicators).map(([id, item]) => ({
-    id: `macro-${id}`, label: item.label,
-    region: id.startsWith('india') ? 'India' as const : 'Global' as const,
-    value: item.value == null ? null : fmt(item.value, 2),
-    unit: item.unit,
-    change: item.change == null ? null : `${item.change >= 0 ? '+' : ''}${fmt(item.change, 2)}`,
-    trend: item.change == null || item.change === 0 ? 'flat' as const : item.change > 0 ? 'up' as const : 'down' as const,
-    spark: [], status: item.value == null ? 'down' as const : 'delayed' as const,
-    sessionDate: item.observation_date ? `${item.observation_date} · ${item.frequency}` : item.frequency,
-  })) : [];
+  const macroTiles = macroFeed ? [
+    ...Object.entries(macroFeed.indicators).map(([id, item]) => ({
+      id: `macro-${id}`, label: item.label,
+      region: id.startsWith('india') ? 'India' as const : 'Global' as const,
+      value: item.value == null ? null : fmt(item.value, 2),
+      unit: item.unit,
+      change: item.change == null ? null : `${item.change >= 0 ? '+' : ''}${fmt(item.change, 2)}`,
+      trend: item.change == null || item.change === 0 ? 'flat' as const : item.change > 0 ? 'up' as const : 'down' as const,
+      spark: [], status: item.value == null ? 'down' as const : 'delayed' as const,
+      sessionDate: item.observation_date ? `${item.observation_date} · ${item.frequency}` : item.frequency,
+    })),
+    ...(macroFeed.fii_dii?.rows ?? []).map((row) => ({
+      id: `flow-${row.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      label: `${row.category} net buying / selling`,
+      region: 'India' as const,
+      value: fmt(row.net_value_cr, 2),
+      unit: '₹ cr',
+      change: null,
+      trend: row.net_value_cr > 0 ? 'up' as const : row.net_value_cr < 0 ? 'down' as const : 'flat' as const,
+      spark: [], status: 'delayed' as const,
+      sessionDate: `${row.date} · provisional`,
+    })),
+  ] : [];
   const active = tabs.find((t) => t.id === tab)!;
 
   return (
@@ -235,6 +249,8 @@ function App() {
                 <div className="mt-3 font-mono text-[10px] leading-relaxed text-terminal-dim">
                   <div>{macroFeed?.methodology ?? 'US macro observations are collected from FRED; annual cross-country indicators from World Bank Open Data.'}</div>
                   {macroFeed?.limitations?.map((item, i) => <div key={i}>• {item}</div>)}
+                  {macroFeed?.fii_dii?.status === 'provisional' ? <div className="mt-1">NSE FII/FPI and DII flows are provisional; final FPI data may differ.</div> : null}
+                  {macroFeed?.fii_dii?.status === 'unavailable' ? <div className="mt-1 text-bear">NSE FII/DII feed unavailable: {macroFeed.fii_dii.error}</div> : null}
                   {macroFeed?.errors?.length ? <div className="mt-1 text-bear">Unavailable indicators: {macroFeed.errors.map((e) => e.indicator).join(', ')}</div> : null}
                 </div>
               </div>
