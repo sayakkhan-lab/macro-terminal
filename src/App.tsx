@@ -1,27 +1,12 @@
 import { useEffect, useState } from 'react';
-import {
-  Activity,
-  CalendarDays,
-  Gauge,
-  TrendingUp,
-  Workflow,
-  Table2,
-  Radio,
-} from 'lucide-react';
+import { Activity, TrendingUp, Table2, Radio } from 'lucide-react';
 
 import { Panel } from '@/components/ui/Panel';
 import { MacroPulse } from '@/components/MacroPulse';
-import { EconomicRegime } from '@/components/EconomicRegime';
-import { SectorRotation } from '@/components/SectorRotation';
 import { SectorScorecard, type LiveSector } from '@/components/SectorScorecard';
-import { EventCalendar } from '@/components/EventCalendar';
+import { PolicyRadar } from '@/components/PolicyRadar';
 
-import {
-  regimeState,
-  rotationSeries,
-  sectorRows,
-  calendarEvents,
-} from '@/data/mockData';
+import type { PulseTile } from '@/data/mockData';
 
 type MarketQuote = { symbol: string; label: string; unit: string; value: number | null; previous_close: number | null; change_percent: number | null; session_date: string | null; quote_time?: string | null; quote_interval?: string | null; status: string };
 type MarketFeed = { generated_at_utc: string | null; source: string; data_status: string; quotes: Record<string, MarketQuote>; sector_indices?: Record<string, LiveSector>; sector_score_method?: string; errors?: { symbol: string; error: string }[]; disclaimer: string };
@@ -88,15 +73,13 @@ function Ticker({ feed }: { feed: MarketFeed | null }) {
   );
 }
 
-type Tab = 'pulse' | 'regime' | 'rotation' | 'scorecard' | 'risk' | 'calendar';
+type Tab = 'pulse' | 'policy' | 'scorecard' | 'risk';
 
 const tabs: { id: Tab; label: string; sub: string; icon: typeof Activity }[] = [
-  { id: 'pulse', label: 'Macro Pulse', sub: 'Indicators & sparklines', icon: Activity },
-  { id: 'regime', label: 'Regime', sub: 'Cycle classification', icon: Gauge },
-  { id: 'rotation', label: 'Sector Rotation', sub: 'Relative strength', icon: Workflow },
-  { id: 'scorecard', label: 'Sector Scorecard', sub: 'Editable weights', icon: Table2 },
+  { id: 'pulse', label: 'Macro Pulse', sub: 'Verified observations & market quotes', icon: Activity },
+  { id: 'policy', label: 'India Policy Radar', sub: 'Government priorities & execution', icon: TrendingUp },
+  { id: 'scorecard', label: 'Sector Scorecard', sub: 'Market momentum & relative strength', icon: Table2 },
   { id: 'risk', label: 'Risk & Liquidity', sub: 'Rates, FX, commodities & flows', icon: Activity },
-  { id: 'calendar', label: 'Calendar', sub: 'Events & prints', icon: CalendarDays },
 ];
 
 function App() {
@@ -175,7 +158,7 @@ function App() {
                 MACRO TERMINAL
               </h1>
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-terminal-muted">
-                India &amp; Global · Market feed + clearly labelled research placeholders
+                India &amp; Global · Market data, policy execution & risk
               </p>
             </div>
           </div>
@@ -214,7 +197,7 @@ function App() {
               {active.label}
             </h2>
             <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-terminal-muted">
-              {active.sub} · {tab === 'pulse' ? 'market data feed' : 'research module'}
+              {active.sub}
             </p>
           </div>
           <div className="hidden items-center gap-2 font-mono text-[10px] text-terminal-dim sm:flex">
@@ -260,36 +243,14 @@ function App() {
           </div>
         )}
 
-        {tab === 'regime' && (
-          <Panel title="Economic Regime" subtitle="Composite classification · demo model">
-            <EconomicRegime regime={regimeState} />
-          </Panel>
-        )}
-
-        {tab === 'rotation' && (
-          <Panel
-            title="Sector Rotation"
-            subtitle="Defensive / Cyclical / Growth / Quality relative strength · demo"
-          >
-            <SectorRotation data={rotationSeries} />
-          </Panel>
-        )}
+        {tab === 'policy' && <PolicyRadar sectors={Object.entries(marketFeed?.sector_indices ?? {}).map(([key, item]) => ({ key, ...item }))} />}
 
         {tab === 'scorecard' && (
           <Panel
             title="Sector Scorecard"
-            subtitle="Editable portfolio weights · momentum, breadth, flow · demo"
+            subtitle="Delayed index momentum and relative strength · no fabricated breadth or flow data"
           >
-            <SectorScorecard initial={sectorRows} sectors={Object.entries(marketFeed?.sector_indices ?? {}).map(([key, item]) => ({ key, ...item }))} method={marketFeed?.sector_score_method} />
-          </Panel>
-        )}
-
-        {tab === 'calendar' && (
-          <Panel
-            title="Event Calendar"
-            subtitle="High-impact macro & policy events · demo schedule"
-          >
-            <EventCalendar events={calendarEvents} />
+            <SectorScorecard initial={[]} sectors={Object.entries(marketFeed?.sector_indices ?? {}).map(([key, item]) => ({ key, ...item }))} method={marketFeed?.sector_score_method} />
           </Panel>
         )}
 
@@ -309,7 +270,7 @@ function App() {
         <footer className="mt-10 border-t border-terminal-border pt-4">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-terminal-dim">
             <span>
-              Market quotes and sector-index history are from Yahoo Finance via yfinance (unofficial/delayed). Macro observations are from FRED, IMF/OECD via FRED, World Bank and provisional NSE flows. Regime, rotation and calendar remain research placeholders until verified sources are connected. Not investment advice.
+              Market quotes and sector-index history are from Yahoo Finance via yfinance (unofficial/delayed). Macro observations are from FRED, IMF/OECD via FRED, World Bank and provisional NSE flows. The policy radar uses official reported scheme data; market quotes and sector indices may be delayed. No unsupported forecasts or demo scores are shown. Not investment advice.
             </span>
             <span>Daily refresh via GitHub Actions · feed may be delayed or unavailable</span>
           </div>
