@@ -1,20 +1,21 @@
-name: Update daily market data, AI briefing and publish site
+name: Update daily market data, macro indicators, AI briefing and publish site
 on:
   push:
     branches: [main]
     paths-ignore:
       - 'public/data/market.json'
+      - 'public/data/macro.json'
       - 'public/data/briefing.json'
   schedule:
     - cron: '30 23 * * *'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   refresh-and-deploy:
     runs-on: ubuntu-latest
@@ -32,18 +33,12 @@ jobs:
         run: pip install -r requirements-data.txt
       - name: Fetch latest available market quotes
         run: python scripts/update_market_data.py
+      - name: Fetch macroeconomic indicators
+        run: python scripts/update_macro_data.py
       - name: Generate AI macro briefing
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/generate_briefing.py
-      - name: Commit refreshed market data and briefing
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/data/market.json public/data/briefing.json
-          git diff --cached --quiet || git commit -m "Refresh market data and AI briefing"
-          git pull --rebase origin main
-          git push
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
