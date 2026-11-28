@@ -81,7 +81,8 @@ def main():
     for key, (sid, label, unit, freq) in FRED.items():
         try:
             pts = fred_series(sid); raw[key] = pts
-            indicators[key] = latest_record(pts, label, unit, "FRED / underlying US statistical agency", freq)
+            source_name = "OECD via FRED" if key.startswith("india_") else "FRED / underlying US statistical agency"
+            indicators[key] = latest_record(pts, label, unit, source_name, freq)
         except Exception as e:
             errors.append({"indicator": key, "error": str(e)[:200]})
             indicators[key] = {"label": label, "value": None, "unit": unit, "observation_date": None, "source": "FRED", "status": "unavailable", "frequency": freq}
@@ -101,7 +102,8 @@ def main():
                 indicators[key] = {"label": label, "value": a["value"]-b["value"], "unit": "thousands", "observation_date": a["date"], "previous_date": b["date"], "source": "FRED / US BLS", "frequency": "monthly", "status": "available", "calculation": "Change from previous reported month."}
             else:
                 freq = "quarterly" if lag == 4 else "monthly"
-                indicators[key] = yoy_record(pts, label, "%", "FRED / underlying US statistical agency", freq, lag)
+                source_name = "OECD via FRED" if key.startswith("india_") else "FRED / underlying US statistical agency"
+                indicators[key] = yoy_record(pts, label, "%", source_name, freq, lag)
         except Exception as e:
             errors.append({"indicator": key, "error": str(e)[:200]})
     for country, country_name in [("IND","India"),("CHN","China"),("USA","United States"),("DEU","Germany"),("SAU","Saudi Arabia")]:
