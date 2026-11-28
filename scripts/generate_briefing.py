@@ -24,5 +24,12 @@ Snapshot:
   data["data_quality"].setdefault("unverified_sources",[]).append("Yahoo Finance via yfinance; unofficial/delayed snapshot only")
   data["data_quality"].setdefault("limitations",[]).append("No verified official macro releases, FPI/DII flows, sector breadth or event calendar connected.")
   OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(data,indent=2,ensure_ascii=False),encoding="utf-8"); print("AI briefing generated.")
- except Exception as exc: print("Briefing generation failed: "+str(exc),file=sys.stderr); raise
+ except urllib.error.HTTPError as exc:
+  reason="Anthropic API rejected the configured key (HTTP "+str(exc.code)+"). Create a fresh API key in the Anthropic Console and replace the ANTHROPIC_API_KEY GitHub secret."
+  OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(fallback(reason),indent=2),encoding="utf-8")
+  print(reason+" Publishing market data with a clearly marked unavailable AI briefing.")
+ except Exception as exc:
+  reason="AI briefing generation failed: "+str(exc)[:220]
+  OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(fallback(reason),indent=2),encoding="utf-8")
+  print(reason+" Publishing market data with a clearly marked unavailable AI briefing.")
 if __name__=="__main__": main()
