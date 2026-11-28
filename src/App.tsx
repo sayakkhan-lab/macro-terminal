@@ -27,7 +27,7 @@ import {
   calendarEvents,
 } from '@/data/mockData';
 
-type MarketQuote = { symbol: string; label: string; unit: string; value: number | null; previous_close: number | null; change_percent: number | null; session_date: string | null; status: string };
+type MarketQuote = { symbol: string; label: string; unit: string; value: number | null; previous_close: number | null; change_percent: number | null; session_date: string | null; quote_time?: string | null; quote_interval?: string | null; status: string };
 type MarketFeed = { generated_at_utc: string | null; source: string; data_status: string; quotes: Record<string, MarketQuote>; errors?: { symbol: string; error: string }[]; disclaimer: string };
 type MacroIndicator = { label: string; value: number | null; unit: string; observation_date: string | null; previous_value?: number | null; change?: number | null; change_percent?: number | null; frequency: string; source: string; status: string; calculation?: string };
 type FlowRow = { date: string; category: string; buy_value_cr: number; sell_value_cr: number; net_value_cr: number };
@@ -137,7 +137,7 @@ function App() {
     value: q.value == null ? null : fmt(q.value), unit: q.unit === 'USD/bbl' ? '$/bbl' : q.unit === 'USD/oz' ? '$/oz' : q.unit === '%' ? '%' : undefined,
     change: q.change_percent == null ? null : `${q.change_percent >= 0 ? '+' : ''}${q.change_percent.toFixed(2)}%`,
     trend: q.change_percent == null || q.change_percent === 0 ? 'flat' as const : q.change_percent > 0 ? 'up' as const : 'down' as const,
-    spark: [], status: q.value == null ? 'down' as const : 'delayed' as const, sessionDate: q.session_date, source: marketFeed?.source,
+    spark: [], status: q.value == null ? 'down' as const : 'delayed' as const, sessionDate: q.quote_time ? `${q.quote_time} · ${q.quote_interval ?? 'bar'}` : q.session_date, source: marketFeed?.source,
   })) : [];
   const macroTiles = macroFeed ? [
     ...Object.entries(macroFeed.indicators).map(([id, item]) => ({
