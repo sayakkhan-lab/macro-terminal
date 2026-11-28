@@ -52,7 +52,7 @@ export function PolicyRadar({ sectors }: { sectors: LiveSector[] }) {
     <div className="space-y-5">
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">PLI approved outlay</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">₹1.91L cr</div><div className="mt-1 text-[10px] text-terminal-dim">14 strategic sectors · NITI Aayog</div></div>
-        <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">Actual investment</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">₹2.40L cr</div><div className="mt-1 text-[10px] text-terminal-dim">Reported through 31 Mar 2026</div></div>
+        <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">Actual investment</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">₹2.58L cr</div><div className="mt-1 text-[10px] text-terminal-dim">Actual investment, 30 Jun 2026</div></div>
         <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">Production / sales</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">₹23.79L cr</div><div className="mt-1 text-[10px] text-terminal-dim">Production / sales, 30 Jun 2026</div></div>
         <div className="panel p-4"><div className="text-[10px] uppercase tracking-wider text-terminal-muted">Jobs generated</div><div className="mt-2 font-mono text-2xl font-semibold text-terminal-hi">14.57 lakh</div><div className="mt-1 text-[10px] text-terminal-dim">Direct + indirect jobs, 30 Jun 2026</div></div>
       </div>
