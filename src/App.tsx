@@ -6,7 +6,6 @@ import { MacroPulse } from '@/components/MacroPulse';
 import { SectorScorecard, type LiveSector } from '@/components/SectorScorecard';
 import { PolicyRadar } from '@/components/PolicyRadar';
 
-import type { PulseTile } from '@/data/mockData';
 
 type MarketQuote = { symbol: string; label: string; unit: string; value: number | null; previous_close: number | null; change_percent: number | null; session_date: string | null; quote_time?: string | null; quote_interval?: string | null; status: string };
 type MarketFeed = { generated_at_utc: string | null; source: string; data_status: string; quotes: Record<string, MarketQuote>; sector_indices?: Record<string, LiveSector>; sector_score_method?: string; errors?: { symbol: string; error: string }[]; disclaimer: string };
