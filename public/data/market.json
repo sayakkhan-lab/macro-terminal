@@ -1,0 +1,8 @@
+{
+  "generated_at_utc": null,
+  "source": "Waiting for first scheduled data collection",
+  "data_status": "not_yet_fetched",
+  "quotes": {},
+  "errors": [],
+  "disclaimer": "No market data has been fetched yet. Run the GitHub Action once to populate this file."
+}
