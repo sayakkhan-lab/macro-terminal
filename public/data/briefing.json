@@ -23,7 +23,7 @@
   },
   "india_flows_and_currency": {
     "fpi_view": "NSE provisional data for 2026-11-27: FII/FPI net \u20b91,634.33 crore; DII net \u20b9-556.42 crore.",
-    "inr_drivers": "USD/INR quote: 92.9800033569336 on 2026-11-27; India 10Y monthly yield: unavailable; US 10Y: unavailable; Brent quote: 90.0999984741211 on 2026-11-27. These are context observations, not causal attribution.",
+    "inr_drivers": "USD/INR quote: 92.9800033569336 on 2026-11-27; India 10Y monthly yield: 7.38 % (observation 2026-10-01); US 10Y: 4.85 % (observation 2026-11-25); Brent quote: 90.0999984741211 on 2026-11-27. These are context observations, not causal attribution.",
     "rbi_intervention_risk": "Low"
   },
   "sector_analysis": [],

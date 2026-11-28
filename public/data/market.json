@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-28T07:17:57.715549+00:00",
+  "generated_at_utc": "2026-11-28T07:21:34.998404+00:00",
   "source": "Yahoo Finance via yfinance 15-minute bars when available (unofficial; delayed and not exchange-grade realtime)",
   "data_status": "available",
   "quotes": {
@@ -67,9 +67,9 @@
       "symbol": "GC=F",
       "label": "Gold futures",
       "unit": "USD/oz",
-      "value": 3674.60009765625,
+      "value": 3674.699951171875,
       "previous_close": 3535.800048828125,
-      "change_percent": 3.9255627272851035,
+      "change_percent": 3.928386798619621,
       "session_date": "2026-11-27",
       "quote_time": "2026-11-27T12:45:00-05:00",
       "quote_interval": "15m",
