@@ -180,6 +180,7 @@ export function MacroBriefingPanel() {
 
   return (
     <div className="space-y-4">
+      <div className="rounded border border-terminal-border bg-terminal-bg/50 px-3 py-2 font-mono text-[11px] text-terminal-muted">{briefingStatus} · market snapshot only; official releases and flows are not connected.</div>
       {/* Controls */}
       <div className="flex flex-wrap items-center gap-2">
         <button
