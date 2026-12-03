@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-02T18:21:51.723646+00:00",
+  "generated_at_utc": "2026-12-03T22:12:13.660282+00:00",
   "fii_dii": {
     "date": "2026-12-02",
     "rows": [
@@ -19,9 +19,10 @@
       }
     ],
     "source": "NSE India official website (provisional daily trading activity)",
-    "status": "provisional"
+    "status": "stale",
+    "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/fiidiiTradeReact"
   },
-  "status": "available",
+  "status": "partial",
   "indicators": {
     "us_cpi_index": {
       "label": "US CPI index",
@@ -81,13 +82,13 @@
     },
     "us_10y": {
       "label": "US 10Y Treasury yield",
-      "value": 4.93,
+      "value": 5.07,
       "unit": "%",
-      "observation_date": "2026-11-30",
-      "previous_value": 4.94,
-      "previous_date": "2026-11-27",
-      "change": -0.010000000000000675,
-      "change_percent": -0.2024291497975894,
+      "observation_date": "2026-12-02",
+      "previous_value": 5.06,
+      "previous_date": "2026-12-01",
+      "change": 0.010000000000000675,
+      "change_percent": 0.19762845849804478,
       "frequency": "daily",
       "source": "FRED / underlying US statistical agency",
       "status": "available",
@@ -413,8 +414,15 @@
       "calculation": "Annual observation; latest year may lag the current date."
     }
   },
-  "errors": [],
-  "stale_fields": [],
+  "errors": [
+    {
+      "indicator": "india_fii_dii",
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/fiidiiTradeReact"
+    }
+  ],
+  "stale_fields": [
+    "india_fii_dii"
+  ],
   "methodology": "US monthly/quarterly series from FRED CSV downloads; India 10Y yield is an OECD series via FRED and India quarterly real GDP is an IMF series via FRED. US YoY inflation/growth rates are calculated from published index observations. India, China, US, Germany and Saudi Arabia annual GDP growth and CPI inflation are from World Bank Open Data. Daily FII/FPI and DII flows are from NSE India and marked provisional. Annual World Bank observations are not current monthly prints and may lag.",
   "limitations": [
     "No consensus estimates or surprise calculations are supplied.",
