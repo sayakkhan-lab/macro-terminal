@@ -1,28 +1,27 @@
 {
-  "generated_at_utc": "2026-12-04T11:36:18.580883+00:00",
+  "generated_at_utc": "2026-12-05T04:33:59.153500+00:00",
   "fii_dii": {
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "rows": [
       {
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "category": "DII",
-        "buy_value_cr": 17077.29,
-        "sell_value_cr": 14809.26,
-        "net_value_cr": 2268.03
+        "buy_value_cr": 16147.01,
+        "sell_value_cr": 15403.82,
+        "net_value_cr": 743.19
       },
       {
-        "date": "2026-12-02",
+        "date": "2026-12-04",
         "category": "FII/FPI",
-        "buy_value_cr": 18495.01,
-        "sell_value_cr": 17206.61,
-        "net_value_cr": 1288.4
+        "buy_value_cr": 12452.48,
+        "sell_value_cr": 12908.79,
+        "net_value_cr": -456.31
       }
     ],
     "source": "NSE India official website (provisional daily trading activity)",
-    "status": "stale",
-    "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/fiidiiTradeReact"
+    "status": "provisional"
   },
-  "status": "partial",
+  "status": "available",
   "indicators": {
     "us_cpi_index": {
       "label": "US CPI index",
@@ -54,13 +53,13 @@
     },
     "us_unemployment": {
       "label": "US unemployment rate",
-      "value": 4.1,
+      "value": 4.0,
       "unit": "%",
-      "observation_date": "2026-10-01",
-      "previous_value": 4.2,
-      "previous_date": "2026-09-01",
-      "change": -0.10000000000000053,
-      "change_percent": -2.3809523809523947,
+      "observation_date": "2026-11-01",
+      "previous_value": 4.1,
+      "previous_date": "2026-10-01",
+      "change": -0.09999999999999964,
+      "change_percent": -2.4390243902438935,
       "frequency": "monthly",
       "source": "FRED / underlying US statistical agency",
       "status": "available",
@@ -82,13 +81,13 @@
     },
     "us_10y": {
       "label": "US 10Y Treasury yield",
-      "value": 5.07,
+      "value": 5.08,
       "unit": "%",
-      "observation_date": "2026-12-02",
-      "previous_value": 5.06,
-      "previous_date": "2026-12-01",
-      "change": 0.010000000000000675,
-      "change_percent": 0.19762845849804478,
+      "observation_date": "2026-12-03",
+      "previous_value": 5.07,
+      "previous_date": "2026-12-02",
+      "change": 0.009999999999999787,
+      "change_percent": 0.19723865877712132,
       "frequency": "daily",
       "source": "FRED / underlying US statistical agency",
       "status": "available",
@@ -138,13 +137,13 @@
     },
     "us_payrolls": {
       "label": "US nonfarm payrolls",
-      "value": 159293.0,
+      "value": 159209.0,
       "unit": "thousands",
-      "observation_date": "2026-10-01",
-      "previous_value": 159128.0,
-      "previous_date": "2026-09-01",
-      "change": 165.0,
-      "change_percent": 0.1036901111055144,
+      "observation_date": "2026-11-01",
+      "previous_value": 159215.0,
+      "previous_date": "2026-10-01",
+      "change": -6.0,
+      "change_percent": -0.003768489149891252,
       "frequency": "monthly",
       "source": "FRED / underlying US statistical agency",
       "status": "available",
@@ -250,10 +249,10 @@
     },
     "us_payroll_change": {
       "label": "US nonfarm payroll change",
-      "value": 165.0,
+      "value": -6.0,
       "unit": "thousands",
-      "observation_date": "2026-10-01",
-      "previous_date": "2026-09-01",
+      "observation_date": "2026-11-01",
+      "previous_date": "2026-10-01",
       "source": "FRED / US BLS",
       "frequency": "monthly",
       "status": "available",
@@ -414,15 +413,8 @@
       "calculation": "Annual observation; latest year may lag the current date."
     }
   },
-  "errors": [
-    {
-      "indicator": "india_fii_dii",
-      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/fiidiiTradeReact"
-    }
-  ],
-  "stale_fields": [
-    "india_fii_dii"
-  ],
+  "errors": [],
+  "stale_fields": [],
   "methodology": "US monthly/quarterly series from FRED CSV downloads; India 10Y yield is an OECD series via FRED and India quarterly real GDP is an IMF series via FRED. US YoY inflation/growth rates are calculated from published index observations. India, China, US, Germany and Saudi Arabia annual GDP growth and CPI inflation are from World Bank Open Data. Daily FII/FPI and DII flows are from NSE India and marked provisional. Annual World Bank observations are not current monthly prints and may lag.",
   "limitations": [
     "No consensus estimates or surprise calculations are supplied.",
