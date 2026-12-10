@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-09T07:46:58.572145+00:00",
+  "generated_at_utc": "2026-12-10T11:24:05.707630+00:00",
   "fii_dii": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "rows": [
       {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "category": "DII",
-        "buy_value_cr": 30565.22,
-        "sell_value_cr": 15685.82,
-        "net_value_cr": 14879.4
+        "buy_value_cr": 14969.54,
+        "sell_value_cr": 15623.98,
+        "net_value_cr": -654.44
       },
       {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "category": "FII/FPI",
-        "buy_value_cr": 18907.62,
-        "sell_value_cr": 29138.01,
-        "net_value_cr": -10230.39
+        "buy_value_cr": 21051.96,
+        "sell_value_cr": 17639.73,
+        "net_value_cr": 3412.23
       }
     ],
     "source": "NSE India official website (provisional daily trading activity)",
@@ -83,9 +83,9 @@
       "label": "US 10Y Treasury yield",
       "value": 5.01,
       "unit": "%",
-      "observation_date": "2026-12-07",
+      "observation_date": "2026-12-08",
       "previous_value": 5.01,
-      "previous_date": "2026-12-04",
+      "previous_date": "2026-12-07",
       "change": 0.0,
       "change_percent": 0.0,
       "frequency": "daily",
