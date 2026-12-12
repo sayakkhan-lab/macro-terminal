@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-11T12:11:22.775309+00:00",
+  "generated_at_utc": "2026-12-12T12:25:43.336052+00:00",
   "fii_dii": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "rows": [
       {
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "category": "DII",
-        "buy_value_cr": 18962.28,
-        "sell_value_cr": 15017.89,
-        "net_value_cr": 3944.39
+        "buy_value_cr": 15314.1,
+        "sell_value_cr": 14041.78,
+        "net_value_cr": 1272.32
       },
       {
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "category": "FII/FPI",
-        "buy_value_cr": 19896.43,
-        "sell_value_cr": 14910.87,
-        "net_value_cr": 4985.56
+        "buy_value_cr": 13120.61,
+        "sell_value_cr": 13565.06,
+        "net_value_cr": -444.45
       }
     ],
     "source": "NSE India official website (provisional daily trading activity)",
@@ -34,8 +34,9 @@
       "change_percent": -0.08296886297098904,
       "frequency": "monthly",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Reported observation; no transformation."
+      "status": "stale",
+      "calculation": "Reported observation; no transformation.",
+      "last_fetch_error": "The read operation timed out"
     },
     "us_core_cpi_index": {
       "label": "US Core CPI index",
@@ -48,8 +49,9 @@
       "change_percent": 0.24477787584584743,
       "frequency": "monthly",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Reported observation; no transformation."
+      "status": "stale",
+      "calculation": "Reported observation; no transformation.",
+      "last_fetch_error": "The read operation timed out"
     },
     "us_unemployment": {
       "label": "US unemployment rate",
@@ -62,8 +64,9 @@
       "change_percent": -2.4390243902438935,
       "frequency": "monthly",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Reported observation; no transformation."
+      "status": "stale",
+      "calculation": "Reported observation; no transformation.",
+      "last_fetch_error": "The read operation timed out"
     },
     "fed_funds": {
       "label": "Fed funds effective rate",
@@ -76,8 +79,9 @@
       "change_percent": 0.0,
       "frequency": "monthly",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Reported observation; no transformation."
+      "status": "stale",
+      "calculation": "Reported observation; no transformation.",
+      "last_fetch_error": "The read operation timed out"
     },
     "us_10y": {
       "label": "US 10Y Treasury yield",
@@ -90,8 +94,9 @@
       "change_percent": -1.7964071856287345,
       "frequency": "daily",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Reported observation; no transformation."
+      "status": "stale",
+      "calculation": "Reported observation; no transformation.",
+      "last_fetch_error": "The read operation timed out"
     },
     "us_real_gdp": {
       "label": "US real GDP",
@@ -104,8 +109,9 @@
       "change_percent": 1.0537114228603262,
       "frequency": "quarterly",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Reported observation; no transformation."
+      "status": "stale",
+      "calculation": "Reported observation; no transformation.",
+      "last_fetch_error": "The read operation timed out"
     },
     "us_industrial_production": {
       "label": "US industrial production index",
@@ -118,8 +124,9 @@
       "change_percent": -0.4250159478371818,
       "frequency": "monthly",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Reported observation; no transformation."
+      "status": "stale",
+      "calculation": "Reported observation; no transformation.",
+      "last_fetch_error": "The read operation timed out"
     },
     "us_pce_price_index": {
       "label": "US PCE price index",
@@ -132,8 +139,9 @@
       "change_percent": 0.3175011150336804,
       "frequency": "monthly",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Reported observation; no transformation."
+      "status": "stale",
+      "calculation": "Reported observation; no transformation.",
+      "last_fetch_error": "The read operation timed out"
     },
     "us_payrolls": {
       "label": "US nonfarm payrolls",
@@ -146,8 +154,9 @@
       "change_percent": -0.003768489149891252,
       "frequency": "monthly",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Reported observation; no transformation."
+      "status": "stale",
+      "calculation": "Reported observation; no transformation.",
+      "last_fetch_error": "The read operation timed out"
     },
     "india_10y": {
       "label": "India 10Y government bond yield (OECD monthly)",
@@ -160,8 +169,9 @@
       "change_percent": 4.532577903682733,
       "frequency": "monthly",
       "source": "OECD via FRED",
-      "status": "available",
-      "calculation": "Reported observation; no transformation."
+      "status": "stale",
+      "calculation": "Reported observation; no transformation.",
+      "last_fetch_error": "The read operation timed out"
     },
     "india_real_gdp": {
       "label": "India real GDP",
@@ -174,8 +184,9 @@
       "change_percent": -8.380101469156454,
       "frequency": "quarterly",
       "source": "IMF via FRED",
-      "status": "available",
-      "calculation": "Reported observation; no transformation."
+      "status": "stale",
+      "calculation": "Reported observation; no transformation.",
+      "last_fetch_error": "The read operation timed out"
     },
     "us_cpi_yoy": {
       "label": "US CPI inflation (YoY)",
@@ -188,8 +199,9 @@
       "change_percent": null,
       "frequency": "monthly",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Calculated year-over-year from reported index values."
+      "status": "stale",
+      "calculation": "Calculated year-over-year from reported index values.",
+      "last_fetch_error": "'us_cpi_index'"
     },
     "us_core_cpi_yoy": {
       "label": "US core CPI inflation (YoY)",
@@ -202,8 +214,9 @@
       "change_percent": null,
       "frequency": "monthly",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Calculated year-over-year from reported index values."
+      "status": "stale",
+      "calculation": "Calculated year-over-year from reported index values.",
+      "last_fetch_error": "'us_core_cpi_index'"
     },
     "us_industrial_production_yoy": {
       "label": "US industrial production (YoY)",
@@ -216,8 +229,9 @@
       "change_percent": null,
       "frequency": "monthly",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Calculated year-over-year from reported index values."
+      "status": "stale",
+      "calculation": "Calculated year-over-year from reported index values.",
+      "last_fetch_error": "'us_industrial_production'"
     },
     "us_real_gdp_yoy": {
       "label": "US real GDP (YoY)",
@@ -230,8 +244,9 @@
       "change_percent": null,
       "frequency": "quarterly",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Calculated year-over-year from reported index values."
+      "status": "stale",
+      "calculation": "Calculated year-over-year from reported index values.",
+      "last_fetch_error": "'us_real_gdp'"
     },
     "us_pce_yoy": {
       "label": "US PCE inflation (YoY)",
@@ -244,8 +259,9 @@
       "change_percent": null,
       "frequency": "monthly",
       "source": "FRED / underlying US statistical agency",
-      "status": "available",
-      "calculation": "Calculated year-over-year from reported index values."
+      "status": "stale",
+      "calculation": "Calculated year-over-year from reported index values.",
+      "last_fetch_error": "'us_pce_price_index'"
     },
     "us_payroll_change": {
       "label": "US nonfarm payroll change",
@@ -255,8 +271,9 @@
       "previous_date": "2026-10-01",
       "source": "FRED / US BLS",
       "frequency": "monthly",
-      "status": "available",
-      "calculation": "Change from previous reported month."
+      "status": "stale",
+      "calculation": "Change from previous reported month.",
+      "last_fetch_error": "'us_payrolls'"
     },
     "india_real_gdp_yoy": {
       "label": "India real GDP growth (YoY)",
@@ -269,8 +286,9 @@
       "change_percent": null,
       "frequency": "quarterly",
       "source": "IMF via FRED",
-      "status": "available",
-      "calculation": "Calculated year-over-year from reported index values."
+      "status": "stale",
+      "calculation": "Calculated year-over-year from reported index values.",
+      "last_fetch_error": "'india_real_gdp'"
     },
     "ind_gdp_growth": {
       "label": "India GDP growth",
@@ -283,8 +301,9 @@
       "change_percent": 6.5835258139526065,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "stale",
+      "calculation": "Annual observation; latest year may lag the current date.",
+      "last_fetch_error": "The read operation timed out"
     },
     "chn_gdp_growth": {
       "label": "China GDP growth",
@@ -297,8 +316,9 @@
       "change_percent": 0.0331781713946544,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "stale",
+      "calculation": "Annual observation; latest year may lag the current date.",
+      "last_fetch_error": "The read operation timed out"
     },
     "usa_gdp_growth": {
       "label": "United States GDP growth",
@@ -311,8 +331,9 @@
       "change_percent": -22.619508205057425,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "stale",
+      "calculation": "Annual observation; latest year may lag the current date.",
+      "last_fetch_error": "The read operation timed out"
     },
     "deu_gdp_growth": {
       "label": "Germany GDP growth",
@@ -325,8 +346,9 @@
       "change_percent": -148.3165121363005,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "stale",
+      "calculation": "Annual observation; latest year may lag the current date.",
+      "last_fetch_error": "The read operation timed out"
     },
     "sau_gdp_growth": {
       "label": "Saudi Arabia GDP growth",
@@ -339,8 +361,9 @@
       "change_percent": 69.97294910960301,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "available",
-      "calculation": "Annual observation; latest year may lag the current date."
+      "status": "stale",
+      "calculation": "Annual observation; latest year may lag the current date.",
+      "last_fetch_error": "The read operation timed out"
     },
     "ind_inflation": {
       "label": "India CPI inflation",
@@ -353,9 +376,8 @@
       "change_percent": -51.56809320047637,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "stale",
-      "calculation": "Annual observation; latest year may lag the current date.",
-      "last_fetch_error": "The read operation timed out"
+      "status": "available",
+      "calculation": "Annual observation; latest year may lag the current date."
     },
     "chn_inflation": {
       "label": "China CPI inflation",
@@ -368,9 +390,8 @@
       "change_percent": -72.69289802501413,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "stale",
-      "calculation": "Annual observation; latest year may lag the current date.",
-      "last_fetch_error": "The read operation timed out"
+      "status": "available",
+      "calculation": "Annual observation; latest year may lag the current date."
     },
     "usa_inflation": {
       "label": "United States CPI inflation",
@@ -383,9 +404,8 @@
       "change_percent": -28.345900412377745,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "stale",
-      "calculation": "Annual observation; latest year may lag the current date.",
-      "last_fetch_error": "The read operation timed out"
+      "status": "available",
+      "calculation": "Annual observation; latest year may lag the current date."
     },
     "deu_inflation": {
       "label": "Germany CPI inflation",
@@ -398,9 +418,8 @@
       "change_percent": -3.754066190509575,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "stale",
-      "calculation": "Annual observation; latest year may lag the current date.",
-      "last_fetch_error": "The read operation timed out"
+      "status": "available",
+      "calculation": "Annual observation; latest year may lag the current date."
     },
     "sau_inflation": {
       "label": "Saudi Arabia CPI inflation",
@@ -413,23 +432,112 @@
       "change_percent": 35.61755530805903,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "stale",
-      "calculation": "Annual observation; latest year may lag the current date.",
-      "last_fetch_error": "The read operation timed out"
+      "status": "available",
+      "calculation": "Annual observation; latest year may lag the current date."
     }
   },
   "errors": [
     {
-      "indicator": "world_bank_inflation",
+      "indicator": "us_cpi_index",
+      "error": "The read operation timed out"
+    },
+    {
+      "indicator": "us_core_cpi_index",
+      "error": "The read operation timed out"
+    },
+    {
+      "indicator": "us_unemployment",
+      "error": "The read operation timed out"
+    },
+    {
+      "indicator": "fed_funds",
+      "error": "The read operation timed out"
+    },
+    {
+      "indicator": "us_10y",
+      "error": "The read operation timed out"
+    },
+    {
+      "indicator": "us_real_gdp",
+      "error": "The read operation timed out"
+    },
+    {
+      "indicator": "us_industrial_production",
+      "error": "The read operation timed out"
+    },
+    {
+      "indicator": "us_pce_price_index",
+      "error": "The read operation timed out"
+    },
+    {
+      "indicator": "us_payrolls",
+      "error": "The read operation timed out"
+    },
+    {
+      "indicator": "india_10y",
+      "error": "The read operation timed out"
+    },
+    {
+      "indicator": "india_real_gdp",
+      "error": "The read operation timed out"
+    },
+    {
+      "indicator": "us_cpi_yoy",
+      "error": "'us_cpi_index'"
+    },
+    {
+      "indicator": "us_core_cpi_yoy",
+      "error": "'us_core_cpi_index'"
+    },
+    {
+      "indicator": "us_industrial_production_yoy",
+      "error": "'us_industrial_production'"
+    },
+    {
+      "indicator": "us_real_gdp_yoy",
+      "error": "'us_real_gdp'"
+    },
+    {
+      "indicator": "us_pce_yoy",
+      "error": "'us_pce_price_index'"
+    },
+    {
+      "indicator": "us_payroll_change",
+      "error": "'us_payrolls'"
+    },
+    {
+      "indicator": "india_real_gdp_yoy",
+      "error": "'india_real_gdp'"
+    },
+    {
+      "indicator": "world_bank_gdp_growth",
       "error": "The read operation timed out"
     }
   ],
   "stale_fields": [
-    "ind_inflation",
-    "chn_inflation",
-    "usa_inflation",
-    "deu_inflation",
-    "sau_inflation"
+    "us_cpi_index",
+    "us_core_cpi_index",
+    "us_unemployment",
+    "fed_funds",
+    "us_10y",
+    "us_real_gdp",
+    "us_industrial_production",
+    "us_pce_price_index",
+    "us_payrolls",
+    "india_10y",
+    "india_real_gdp",
+    "us_cpi_yoy",
+    "us_core_cpi_yoy",
+    "us_industrial_production_yoy",
+    "us_real_gdp_yoy",
+    "us_pce_yoy",
+    "us_payroll_change",
+    "india_real_gdp_yoy",
+    "ind_gdp_growth",
+    "chn_gdp_growth",
+    "usa_gdp_growth",
+    "deu_gdp_growth",
+    "sau_gdp_growth"
   ],
   "methodology": "US monthly/quarterly series from FRED CSV downloads; India 10Y yield is an OECD series via FRED and India quarterly real GDP is an IMF series via FRED. US YoY inflation/growth rates are calculated from published index observations. India, China, US, Germany and Saudi Arabia annual GDP growth and CPI inflation are from World Bank Open Data. Daily FII/FPI and DII flows are from NSE India and marked provisional. Annual World Bank observations are not current monthly prints and may lag.",
   "limitations": [
