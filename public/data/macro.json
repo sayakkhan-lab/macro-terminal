@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-12T12:25:43.336052+00:00",
+  "generated_at_utc": "2026-12-13T10:08:16.262909+00:00",
   "fii_dii": {
     "date": "2026-12-11",
     "rows": [
@@ -301,9 +301,8 @@
       "change_percent": 6.5835258139526065,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "stale",
-      "calculation": "Annual observation; latest year may lag the current date.",
-      "last_fetch_error": "The read operation timed out"
+      "status": "available",
+      "calculation": "Annual observation; latest year may lag the current date."
     },
     "chn_gdp_growth": {
       "label": "China GDP growth",
@@ -316,9 +315,8 @@
       "change_percent": 0.0331781713946544,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "stale",
-      "calculation": "Annual observation; latest year may lag the current date.",
-      "last_fetch_error": "The read operation timed out"
+      "status": "available",
+      "calculation": "Annual observation; latest year may lag the current date."
     },
     "usa_gdp_growth": {
       "label": "United States GDP growth",
@@ -331,9 +329,8 @@
       "change_percent": -22.619508205057425,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "stale",
-      "calculation": "Annual observation; latest year may lag the current date.",
-      "last_fetch_error": "The read operation timed out"
+      "status": "available",
+      "calculation": "Annual observation; latest year may lag the current date."
     },
     "deu_gdp_growth": {
       "label": "Germany GDP growth",
@@ -346,9 +343,8 @@
       "change_percent": -148.3165121363005,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "stale",
-      "calculation": "Annual observation; latest year may lag the current date.",
-      "last_fetch_error": "The read operation timed out"
+      "status": "available",
+      "calculation": "Annual observation; latest year may lag the current date."
     },
     "sau_gdp_growth": {
       "label": "Saudi Arabia GDP growth",
@@ -361,9 +357,8 @@
       "change_percent": 69.97294910960301,
       "frequency": "annual",
       "source": "World Bank Open Data",
-      "status": "stale",
-      "calculation": "Annual observation; latest year may lag the current date.",
-      "last_fetch_error": "The read operation timed out"
+      "status": "available",
+      "calculation": "Annual observation; latest year may lag the current date."
     },
     "ind_inflation": {
       "label": "India CPI inflation",
@@ -508,10 +503,6 @@
     {
       "indicator": "india_real_gdp_yoy",
       "error": "'india_real_gdp'"
-    },
-    {
-      "indicator": "world_bank_gdp_growth",
-      "error": "The read operation timed out"
     }
   ],
   "stale_fields": [
@@ -532,12 +523,7 @@
     "us_real_gdp_yoy",
     "us_pce_yoy",
     "us_payroll_change",
-    "india_real_gdp_yoy",
-    "ind_gdp_growth",
-    "chn_gdp_growth",
-    "usa_gdp_growth",
-    "deu_gdp_growth",
-    "sau_gdp_growth"
+    "india_real_gdp_yoy"
   ],
   "methodology": "US monthly/quarterly series from FRED CSV downloads; India 10Y yield is an OECD series via FRED and India quarterly real GDP is an IMF series via FRED. US YoY inflation/growth rates are calculated from published index observations. India, China, US, Germany and Saudi Arabia annual GDP growth and CPI inflation are from World Bank Open Data. Daily FII/FPI and DII flows are from NSE India and marked provisional. Annual World Bank observations are not current monthly prints and may lag.",
   "limitations": [
