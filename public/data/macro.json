@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-18T02:33:44.106033+00:00",
+  "generated_at_utc": "2026-12-19T02:26:23.590297+00:00",
   "fii_dii": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "rows": [
       {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "category": "DII",
-        "buy_value_cr": 15790.01,
-        "sell_value_cr": 14439.52,
-        "net_value_cr": 1350.49
+        "buy_value_cr": 22763.41,
+        "sell_value_cr": 22914.2,
+        "net_value_cr": -150.79
       },
       {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "category": "FII/FPI",
-        "buy_value_cr": 14220.8,
-        "sell_value_cr": 12748.14,
-        "net_value_cr": 1472.66
+        "buy_value_cr": 34773.36,
+        "sell_value_cr": 30647.19,
+        "net_value_cr": 4126.17
       }
     ],
     "source": "NSE India official website (provisional daily trading activity)",
