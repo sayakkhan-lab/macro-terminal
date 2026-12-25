@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T09:53:37.064406+00:00",
+  "generated_at_utc": "2026-12-25T17:03:39.352835+00:00",
   "source": "Yahoo Finance via yfinance 15-minute bars when available (unofficial; delayed and not exchange-grade realtime)",
   "data_status": "partial",
   "quotes": {
@@ -7,9 +7,9 @@
       "symbol": "^NSEI",
       "label": "NIFTY 50",
       "unit": "index",
-      "value": 25263.650390625,
+      "value": 25263.349609375,
       "previous_close": 25526.0,
-      "change_percent": -1.0277740710452066,
+      "change_percent": -1.0289524039214903,
       "session_date": "2026-12-24",
       "quote_time": "2026-12-24T15:15:00+05:30",
       "quote_interval": "15m",
