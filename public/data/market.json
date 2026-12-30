@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-30T10:18:51.270811+00:00",
+  "generated_at_utc": "2026-12-30T17:53:33.348395+00:00",
   "source": "Yahoo Finance via yfinance 15-minute bars when available (unofficial; delayed and not exchange-grade realtime)",
   "data_status": "partial",
   "quotes": {
@@ -47,7 +47,7 @@
       "previous_close": 93.4999008178711,
       "change_percent": 0.18727531511268936,
       "session_date": "2026-12-30",
-      "quote_time": "2026-12-30T10:00:00+00:00",
+      "quote_time": "2026-12-30T16:00:00+00:00",
       "quote_interval": "15m",
       "status": "delayed"
     },
@@ -55,35 +55,35 @@
       "symbol": "BZ=F",
       "label": "Brent crude",
       "unit": "USD/bbl",
-      "value": 85.33999633789062,
-      "previous_close": 89.37000274658203,
-      "change_percent": -4.509350212418484,
-      "session_date": "2026-12-30",
-      "quote_time": "2026-12-30T05:00:00-05:00",
-      "quote_interval": "15m",
-      "status": "delayed"
+      "value": null,
+      "previous_close": null,
+      "change_percent": null,
+      "session_date": null,
+      "quote_time": null,
+      "quote_interval": null,
+      "status": "unavailable"
     },
     "gold": {
       "symbol": "GC=F",
       "label": "Gold futures",
       "unit": "USD/oz",
-      "value": 3561.10009765625,
-      "previous_close": 3564.199951171875,
-      "change_percent": -0.08697193081453891,
-      "session_date": "2026-12-30",
-      "quote_time": "2026-12-30T05:00:00-05:00",
-      "quote_interval": "15m",
-      "status": "delayed"
+      "value": null,
+      "previous_close": null,
+      "change_percent": null,
+      "session_date": null,
+      "quote_time": null,
+      "quote_interval": null,
+      "status": "unavailable"
     },
     "dxy": {
       "symbol": "DX-Y.NYB",
       "label": "US Dollar Index",
       "unit": "index",
-      "value": 106.91999816894531,
+      "value": 106.9520034790039,
       "previous_close": 106.80999755859375,
-      "change_percent": 0.10298718553121144,
+      "change_percent": 0.13295189931283868,
       "session_date": "2026-12-30",
-      "quote_time": "2026-12-30T05:00:00-05:00",
+      "quote_time": "2026-12-30T12:30:00-05:00",
       "quote_interval": "15m",
       "status": "delayed"
     },
@@ -92,10 +92,10 @@
       "label": "US 10Y yield",
       "unit": "%",
       "value": 5.064000129699707,
-      "previous_close": 5.035999774932861,
-      "change_percent": 0.5560038923397181,
-      "session_date": "2026-12-29",
-      "quote_time": "2026-12-29T13:50:00-06:00",
+      "previous_close": 5.064000129699707,
+      "change_percent": 0.0,
+      "session_date": "2026-12-30",
+      "quote_time": "2026-12-30T11:35:00-06:00",
       "quote_interval": "15m",
       "status": "delayed"
     },
@@ -259,6 +259,14 @@
   },
   "sector_score_method": "0-100 screening score = 50 + 3\u00d75-day return + 1.5\u00d71-month return + 3\u00d75-day relative strength versus NIFTY 50; clipped to 0-100. Momentum-only proxy, not breadth, flows, or a forecast.",
   "errors": [
+    {
+      "symbol": "BZ=F",
+      "error": "No recent intraday or daily quote returned"
+    },
+    {
+      "symbol": "GC=F",
+      "error": "No recent intraday or daily quote returned"
+    },
     {
       "symbol": "^CNXFIN",
       "error": "Insufficient daily history"
